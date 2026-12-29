@@ -1,6 +1,6 @@
 import { FloatingNav } from "@/components/ui/floating-nav";
 import { PixelScrollTransition } from "@/components/ui/pixel-scroll-transition";
-import { ProjectShowcase } from "@/components/ui/project-showcase";
+import { FeaturedWork } from "@/components/ui/featured-work";
 import { GithubGraph } from "@/components/ui/github-graph";
 import { GithubProjects } from "@/components/ui/github-projects";
 import { ProfileAsciiArt } from "@/components/ui/profile-ascii";
@@ -330,15 +330,7 @@ export default async function Home() {
       </div>
 
       {/* ================= PROJECTS SECTION ================= */}
-      <section id="work" className="relative w-full border-t border-black/10">
-        <div className="pt-10 pb-8 text-center px-6">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#101010]">Featured <span className="text-[#e0562d]">Work</span></h2>
-          <p className="text-black/60 mt-4 font-mono text-sm max-w-xl mx-auto">
-            &gt; Exploring the intersection of interactive design and system architecture.
-          </p>
-        </div>
-        <ProjectShowcase />
-      </section>
+      <FeaturedWork />
 
       <div id="projects" className="w-full max-w-6xl mx-auto px-4 py-16">
         <div className="mb-10 text-center md:text-left">
