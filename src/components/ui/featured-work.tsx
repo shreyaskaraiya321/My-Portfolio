@@ -34,28 +34,36 @@ const CARD_BASE =
 const CARD_LIFT =
   "transition-all duration-200 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[8px_8px_0_0_#121212]";
 
-function FlagshipShowcaseItem({
+function FlagshipProjectBlock({
   project,
   onOpenDossier,
 }: {
   project: FlagshipProject;
   onOpenDossier: (project: FlagshipProject) => void;
 }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeScreenIndex, setActiveScreenIndex] = useState(0);
   const [mobileIndex, setMobileIndex] = useState(0);
 
   const desktopCardRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const mobileStripRef = useRef<HTMLDivElement | null>(null);
   const mobileCardRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const hasDemo = project.demoUrl.trim().length > 0;
-  const hasGithub = project.githubUrl.trim().length > 0;
+  const hasMultipleScreens = project.screens.length > 1;
+  const liveUrl = project.liveUrl?.trim() ?? "";
+  const demoUrl = project.demoUrl?.trim() ?? "";
+  const githubUrl = project.githubUrl?.trim() ?? "";
+  const hasLive = liveUrl.length > 0;
+  const hasDemo = demoUrl.length > 0;
+  const hasGithub = githubUrl.length > 0;
+  const exploreLabel = project.dossier ? "Explore Full Dossier" : "Explore Details";
 
   useEffect(() => {
+    if (!hasMultipleScreens) return;
+
     const cards = desktopCardRefs.current.filter(
       (el): el is HTMLButtonElement => el !== null
     );
-    if (cards.length === 0) return;
+    if (cards.length <= 1) return;
 
     const ratios = new Map<Element, number>();
     const observer = new IntersectionObserver(
@@ -75,7 +83,7 @@ function FlagshipShowcaseItem({
         });
 
         if (bestIdx !== -1) {
-          setActiveIndex(bestIdx);
+          setActiveScreenIndex(bestIdx);
         }
       },
       {
@@ -86,10 +94,10 @@ function FlagshipShowcaseItem({
 
     cards.forEach((card) => observer.observe(card));
     return () => observer.disconnect();
-  }, [project.screens.length]);
+  }, [hasMultipleScreens, project.screens.length]);
 
   const scrollToDesktopScreen = (idx: number) => {
-    setActiveIndex(idx);
+    setActiveScreenIndex(idx);
     const target = desktopCardRefs.current[idx];
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -130,7 +138,9 @@ function FlagshipShowcaseItem({
       {/* Desktop Split Sticky Showcase */}
       <div className="hidden lg:grid lg:grid-cols-12 lg:gap-10 lg:items-start">
         {/* Left Sticky Spec Column */}
-        <div className={`lg:col-span-5 lg:sticky lg:top-24 ${CARD_BASE} p-6 md:p-8 flex flex-col gap-5`}>
+        <div
+          className={`lg:col-span-5 lg:sticky lg:top-16 ${CARD_BASE} p-5 md:p-7 flex flex-col gap-4`}
+        >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <span
@@ -142,12 +152,15 @@ function FlagshipShowcaseItem({
                 {`${project.index} // ${project.category}`}
               </span>
             </div>
-            <span className="shrink-0 font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#31b497] text-[#121212] border-2 border-[#121212]">
+            <span
+              className="shrink-0 font-mono text-xs font-bold px-3 py-1 rounded-full text-[#121212] border-2 border-[#121212]"
+              style={{ backgroundColor: project.accent }}
+            >
               {project.year}
             </span>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-[#121212]">
               {project.title}
             </h3>
@@ -156,91 +169,142 @@ function FlagshipShowcaseItem({
             </p>
           </div>
 
-          <p className="text-sm md:text-base text-[#121212]/80 leading-relaxed">
+          <p className="text-sm leading-relaxed text-[#121212]/80">
             {project.tagline}
           </p>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full border border-[#121212] bg-[#F4F3EE] px-3 py-1 font-mono text-xs font-medium text-[#121212]"
+                className="rounded-full border border-[#121212] bg-[#F4F3EE] px-2.5 py-1 font-mono text-[11px] font-medium text-[#121212]"
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          {/* Scroll Stage Pills */}
-          <div className="pt-4 border-t-2 border-[#121212]/10 space-y-2.5">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#121212]/55">
-              {`SCROLL STAGE (${activeIndex + 1} / ${project.screens.length})`}
+          {/* Scroll Stage Pills (Uniform across multi-screen & single-screen) */}
+          <div className="pt-3 border-t-2 border-[#121212]/10 space-y-2">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#121212]/55">
+              {hasMultipleScreens
+                ? `SCROLL STAGE (${activeScreenIndex + 1} / ${project.screens.length})`
+                : "SCROLL STAGE (1 / 1)"}
             </p>
-            <div className="flex flex-col gap-2">
-              {project.screens.map((screen, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={screen.id}
-                    type="button"
-                    onClick={() => scrollToDesktopScreen(idx)}
-                    aria-current={isActive ? "step" : undefined}
-                    className={`w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-full border-2 font-mono text-xs font-bold transition-all duration-200 cursor-pointer text-left ${
-                      isActive
-                        ? "bg-[#121212] text-white border-[#121212]"
-                        : "bg-[#F4F3EE] text-[#121212] border-[#121212]/25 hover:border-[#121212] hover:bg-white"
-                    }`}
-                  >
-                    <span className="inline-flex items-center gap-2.5">
+
+            {hasMultipleScreens ? (
+              <div className="flex flex-col gap-1.5">
+                {project.screens.map((screen, idx) => {
+                  const isActive = idx === activeScreenIndex;
+                  return (
+                    <button
+                      key={screen.id}
+                      type="button"
+                      onClick={() => scrollToDesktopScreen(idx)}
+                      aria-current={isActive ? "step" : undefined}
+                      className={`w-full flex items-center justify-between gap-3 px-3.5 py-2 rounded-full border-2 font-mono text-xs font-bold transition-all duration-200 cursor-pointer text-left ${
+                        isActive
+                          ? "bg-[#121212] text-white border-[#121212]"
+                          : "bg-[#F4F3EE] text-[#121212] border-[#121212]/25 hover:border-[#121212] hover:bg-white"
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2.5">
+                        <span
+                          className="w-2 h-2 rounded-full shrink-0"
+                          style={{
+                            backgroundColor: isActive
+                              ? project.accent
+                              : "rgba(18, 18, 18, 0.25)",
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>{`${screen.id} // ${screen.label}`}</span>
+                      </span>
                       <span
-                        className={`w-2 h-2 rounded-full shrink-0 ${
-                          isActive ? "bg-[#31b497]" : "bg-[#121212]/30"
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span>{`${screen.id} // ${screen.label}`}</span>
-                    </span>
-                    <span className={isActive ? "text-[#31b497]" : "text-[#121212]/40"}>
-                      {isActive ? "ACTIVE" : "VIEW"}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                        className="text-[10px]"
+                        style={{
+                          color: isActive ? project.accent : "rgba(18, 18, 18, 0.4)",
+                        }}
+                      >
+                        {isActive ? "ACTIVE" : "VIEW"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => scrollToDesktopScreen(0)}
+                aria-current="step"
+                className="w-full flex items-center justify-between gap-3 px-3.5 py-2 rounded-full border-2 bg-[#121212] text-white border-[#121212] font-mono text-xs font-bold cursor-pointer text-left"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <span
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ backgroundColor: project.accent }}
+                    aria-hidden="true"
+                  />
+                  <span>{"01 // Overview"}</span>
+                </span>
+                <span className="text-[10px]" style={{ color: project.accent }}>
+                  ACTIVE
+                </span>
+              </button>
+            )}
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => onOpenDossier(project)}
-              className={`inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#121212] text-white border-2 border-[#121212] shadow-[4px_4px_0_0_#31b497] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer ${CARD_LIFT} hover:shadow-[6px_6px_0_0_#31b497]`}
-            >
-              <span>Explore Full Dossier</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-
-            {hasDemo && (
+          <div className="flex flex-wrap gap-2.5 pt-2">
+            {hasLive && (
               <a
-                href={project.demoUrl}
+                href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#F4F3EE] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#121212] text-white border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider transition-all duration-200 hover:-translate-x-[2px] hover:-translate-y-[2px]"
+                style={{ boxShadow: `4px 4px 0 0 ${project.accent}` }}
               >
-                <span>Demo Video</span>
+                <span>Live Site</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             )}
 
+            <button
+              type="button"
+              onClick={() => onOpenDossier(project)}
+              className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-all duration-200 hover:-translate-x-[2px] hover:-translate-y-[2px] ${
+                hasLive
+                  ? "bg-white text-[#121212] hover:bg-[#F4F3EE]"
+                  : "bg-[#121212] text-white"
+              }`}
+              style={!hasLive ? { boxShadow: `4px 4px 0 0 ${project.accent}` } : undefined}
+            >
+              <span>{exploreLabel}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+
             {hasGithub && (
               <a
-                href={project.githubUrl}
+                href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#F4F3EE] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#F4F3EE] transition-colors"
               >
                 <GithubIcon className="w-4 h-4" />
-                <span>Code</span>
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
+
+            {hasDemo && (
+              <a
+                href={demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#F4F3EE] transition-colors"
+              >
+                <span>Demo</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             )}
           </div>
@@ -256,8 +320,8 @@ function FlagshipShowcaseItem({
               }}
               type="button"
               onClick={() => onOpenDossier(project)}
-              aria-label={`Open ${project.title} full dossier from ${screen.label}`}
-              className={`${CARD_BASE} ${CARD_LIFT} p-3 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#31b497] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EBEAE4]`}
+              aria-label={`Open ${project.title} details from ${screen.label}`}
+              className={`${CARD_BASE} ${CARD_LIFT} p-3 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121212] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EBEAE4]`}
             >
               <div className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-[#121212]/20 bg-[#0d0d0d]">
                 <Image
@@ -266,7 +330,7 @@ function FlagshipShowcaseItem({
                   fill
                   sizes="(max-width: 1280px) 58vw, 720px"
                   className="object-contain"
-                  priority={idx === 0}
+                  priority={project.index === "01" && idx === 0}
                 />
                 <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#121212] font-mono text-[11px] font-bold text-[#121212] shadow-[2px_2px_0_0_#121212]">
                   <span
@@ -298,7 +362,10 @@ function FlagshipShowcaseItem({
               {`${project.index} // ${project.category}`}
             </span>
           </div>
-          <span className="shrink-0 font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#31b497] text-[#121212] border-2 border-[#121212]">
+          <span
+            className="shrink-0 font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full text-[#121212] border-2 border-[#121212]"
+            style={{ backgroundColor: project.accent }}
+          >
             {project.year}
           </span>
         </div>
@@ -326,105 +393,161 @@ function FlagshipShowcaseItem({
           ))}
         </div>
 
-        {/* Horizontal Swipe Strip */}
+        {/* Screenshot Display (Horizontal Swipe for Multi-Screen, Full Card for Single) */}
         <div className="space-y-3">
-          <div
-            ref={mobileStripRef}
-            onScroll={handleMobileStripScroll}
-            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-1 px-1"
-          >
-            {project.screens.map((screen, idx) => (
+          {hasMultipleScreens ? (
+            <>
+              <div
+                ref={mobileStripRef}
+                onScroll={handleMobileStripScroll}
+                className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-1 px-1"
+              >
+                {project.screens.map((screen, idx) => (
+                  <button
+                    key={screen.id}
+                    ref={(el) => {
+                      mobileCardRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    onClick={() => onOpenDossier(project)}
+                    className="shrink-0 w-[90%] sm:w-[82%] snap-center text-left cursor-pointer space-y-2"
+                  >
+                    <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden border-2 border-[#121212] bg-[#0d0d0d]">
+                      <Image
+                        src={screen.src}
+                        alt={`${project.title} — ${screen.label}`}
+                        fill
+                        sizes="(max-width: 1024px) 90vw, 600px"
+                        className="object-contain"
+                      />
+                      <span className="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border-2 border-[#121212] font-mono text-[10px] font-bold text-[#121212]">
+                        <span
+                          className="w-1.5 h-1.5 rounded-full"
+                          style={{ backgroundColor: project.accent }}
+                          aria-hidden="true"
+                        />
+                        {`${screen.id} // ${screen.label}`}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#121212]/75 leading-relaxed px-0.5">
+                      {screen.caption}
+                    </p>
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {project.screens.map((screen, idx) => {
+                  const isActive = idx === mobileIndex;
+                  return (
+                    <button
+                      key={screen.id}
+                      type="button"
+                      onClick={() => scrollToMobileScreen(idx)}
+                      aria-label={`View screenshot ${screen.id}: ${screen.label}`}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 font-mono text-[11px] font-bold transition-colors cursor-pointer ${
+                        isActive
+                          ? "bg-[#121212] text-white border-[#121212]"
+                          : "bg-[#F4F3EE] text-[#121212] border-[#121212]/30"
+                      }`}
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{
+                          backgroundColor: isActive
+                            ? project.accent
+                            : "rgba(18, 18, 18, 0.3)",
+                        }}
+                        aria-hidden="true"
+                      />
+                      {screen.id}
+                    </button>
+                  );
+                })}
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#121212]/50 ml-auto">
+                  {`SWIPE ${mobileIndex + 1}/${project.screens.length}`}
+                </span>
+              </div>
+            </>
+          ) : (
+            project.screens[0] && (
               <button
-                key={screen.id}
-                ref={(el) => {
-                  mobileCardRefs.current[idx] = el;
-                }}
                 type="button"
                 onClick={() => onOpenDossier(project)}
-                className="shrink-0 w-[90%] sm:w-[82%] snap-center text-left cursor-pointer space-y-2"
+                className="w-full text-left cursor-pointer space-y-2"
               >
                 <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden border-2 border-[#121212] bg-[#0d0d0d]">
                   <Image
-                    src={screen.src}
-                    alt={`${project.title} — ${screen.label}`}
+                    src={project.screens[0].src}
+                    alt={`${project.title} — ${project.screens[0].label}`}
                     fill
-                    sizes="(max-width: 1024px) 90vw, 600px"
+                    sizes="(max-width: 1024px) 92vw, 600px"
                     className="object-contain"
                   />
-                  <span className="absolute bottom-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-white border-2 border-[#121212] font-mono text-[10px] font-bold text-[#121212]">
-                    {`${screen.id} // ${screen.label}`}
+                  <span className="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border-2 border-[#121212] font-mono text-[10px] font-bold text-[#121212]">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full"
+                      style={{ backgroundColor: project.accent }}
+                      aria-hidden="true"
+                    />
+                    {`${project.screens[0].id} // ${project.screens[0].label}`}
                   </span>
                 </div>
                 <p className="text-xs text-[#121212]/75 leading-relaxed px-0.5">
-                  {screen.caption}
+                  {project.screens[0].caption}
                 </p>
               </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {project.screens.map((screen, idx) => {
-              const isActive = idx === mobileIndex;
-              return (
-                <button
-                  key={screen.id}
-                  type="button"
-                  onClick={() => scrollToMobileScreen(idx)}
-                  aria-label={`View screenshot ${screen.id}: ${screen.label}`}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 font-mono text-[11px] font-bold transition-colors cursor-pointer ${
-                    isActive
-                      ? "bg-[#121212] text-white border-[#121212]"
-                      : "bg-[#F4F3EE] text-[#121212] border-[#121212]/30"
-                  }`}
-                >
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      isActive ? "bg-[#31b497]" : "bg-[#121212]/30"
-                    }`}
-                    aria-hidden="true"
-                  />
-                  {screen.id}
-                </button>
-              );
-            })}
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#121212]/50 ml-auto">
-              {`SWIPE ${mobileIndex + 1}/${project.screens.length}`}
-            </span>
-          </div>
+            )
+          )}
         </div>
 
         {/* Touch-friendly CTAs */}
-        <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-          <button
-            type="button"
-            onClick={() => onOpenDossier(project)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#121212] text-white border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer active:translate-y-[1px]"
-          >
-            <span>Explore Full Dossier</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
-
-          {hasDemo && (
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 pt-1">
+          {hasLive && (
             <a
-              href={project.demoUrl}
+              href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-[#121212] text-white border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider active:translate-y-[1px]"
             >
-              <span>Demo Video</span>
+              <span>Live Site</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           )}
 
+          <button
+            type="button"
+            onClick={() => onOpenDossier(project)}
+            className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer active:translate-y-[1px] ${
+              hasLive ? "bg-white text-[#121212]" : "bg-[#121212] text-white"
+            }`}
+          >
+            <span>{exploreLabel}</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </button>
+
           {hasGithub && (
             <a
-              href={project.githubUrl}
+              href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider"
             >
               <GithubIcon className="w-4 h-4" />
-              <span>Code</span>
+              <span>GitHub</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          )}
+
+          {hasDemo && (
+            <a
+              href={demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider"
+            >
+              <span>Demo</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           )}
         </div>
@@ -470,7 +593,7 @@ export function FeaturedWork() {
     >
       <div className="w-full max-w-6xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-14 md:mb-16 px-2">
+        <div className="text-center mb-14 md:mb-20 px-2">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#121212]">
             Featured <span className="text-[#f97316]">Work</span>
           </h2>
@@ -480,19 +603,24 @@ export function FeaturedWork() {
         </div>
 
         {/* Tier 1: Flagship Split Showcase */}
-        <div className="space-y-16 md:space-y-24">
-          {FLAGSHIP_PROJECTS.map((project) => (
-            <FlagshipShowcaseItem
+        <div className="space-y-24 md:space-y-32">
+          {FLAGSHIP_PROJECTS.map((project, idx) => (
+            <div
               key={project.id}
-              project={project}
-              onOpenDossier={openFlagship}
-            />
+              className={
+                idx > 0
+                  ? "border-t-2 border-dashed border-[#121212]/15 pt-16 md:pt-20"
+                  : ""
+              }
+            >
+              <FlagshipProjectBlock project={project} onOpenDossier={openFlagship} />
+            </div>
           ))}
         </div>
 
-        {/* Tier 2: Archive Bento Grid */}
-        <div className="mt-20 md:mt-24 pt-12 border-t-2 border-[#121212]/15">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        {/* Tier 2: Balanced 2-Card Archive Grid */}
+        <div className="mt-24 md:mt-32 pt-12 border-t-2 border-[#121212]/15">
+          <div className="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <p className="font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#121212]/70">
               {"// MORE_BUILDS_ARCHIVE"}
             </p>
@@ -519,11 +647,15 @@ export function FeaturedWork() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6 mt-6">
             {filteredArchive.map((project) => {
               const hasDemo = project.demoUrl.trim().length > 0;
               const hasGithub = project.githubUrl.trim().length > 0;
-              const primaryExternalUrl = hasDemo ? project.demoUrl : hasGithub ? project.githubUrl : "";
+              const primaryExternalUrl = hasDemo
+                ? project.demoUrl
+                : hasGithub
+                  ? project.githubUrl
+                  : "";
               const primaryExternalLabel = hasDemo ? "Live Site" : "GitHub";
 
               return (
@@ -547,7 +679,7 @@ export function FeaturedWork() {
                         src={project.image}
                         alt={project.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                        sizes="(max-width: 768px) 100vw, 440px"
                         className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>

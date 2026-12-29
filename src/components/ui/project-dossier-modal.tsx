@@ -4,7 +4,12 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, ChevronDown, Play, X } from "lucide-react";
-import type { ArchiveProject, FlagshipProject } from "@/data/projects";
+import type {
+  ArchiveProject,
+  FlagshipProject,
+  ProjectDossier,
+  ProjectScreen,
+} from "@/data/projects";
 
 export interface ProjectDossierModalProps {
   flagshipProject: FlagshipProject | null;
@@ -39,10 +44,98 @@ function splitImpactEntry(entry: string): { heading: string; body: string } {
   };
 }
 
-function FlagshipDossierContent({ project }: { project: FlagshipProject }) {
+function ScreenshotViewer({
+  title,
+  accent,
+  screens,
+}: {
+  title: string;
+  accent: string;
+  screens: ProjectScreen[];
+}) {
   const [activeScreenIdx, setActiveScreenIdx] = useState(0);
-  const { dossier, screens } = project;
   const activeScreen = screens[activeScreenIdx] ?? screens[0];
+
+  if (!activeScreen) return null;
+
+  return (
+    <section className="bg-white border-2 border-[#121212] rounded-[24px] p-4 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#121212]/60">
+          {`INTERFACE_CAPTURES // ${activeScreen.id} OF ${String(screens.length).padStart(2, "0")}`}
+        </span>
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EBEAE4] border border-[#121212] text-[#121212]">
+          {activeScreen.label}
+        </span>
+      </div>
+
+      <div className="relative aspect-[16/10] w-full bg-[#0d0d0d] rounded-[18px] border-2 border-[#121212] overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeScreen.id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="relative w-full h-full"
+          >
+            <Image
+              src={activeScreen.src}
+              alt={`${title} — ${activeScreen.label}`}
+              fill
+              sizes="(max-width: 768px) 100vw, 960px"
+              className="object-contain"
+              priority={activeScreenIdx === 0}
+            />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {screens.length > 1 && (
+        <div className="flex flex-wrap gap-2 mt-4" role="tablist" aria-label="Project screenshots">
+          {screens.map((screen, idx) => {
+            const isActive = idx === activeScreenIdx;
+            return (
+              <button
+                key={screen.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveScreenIdx(idx)}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-[#121212] font-mono text-xs font-bold transition-colors cursor-pointer ${
+                  isActive
+                    ? "bg-[#121212] text-white"
+                    : "bg-[#EBEAE4] text-[#121212] hover:bg-white"
+                }`}
+              >
+                <span
+                  className="w-2 h-2 rounded-full"
+                  style={{ backgroundColor: isActive ? accent : "rgba(18, 18, 18, 0.3)" }}
+                  aria-hidden="true"
+                />
+                <span>{`${screen.id} // ${screen.label}`}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <p className="mt-3 rounded-[14px] bg-[#EBEAE4] border border-[#121212]/25 px-4 py-3 text-sm text-[#121212]/80 leading-relaxed">
+        {activeScreen.caption}
+      </p>
+    </section>
+  );
+}
+
+function FlagshipDossierContent({
+  project,
+  dossier,
+}: {
+  project: FlagshipProject;
+  dossier: ProjectDossier;
+}) {
+  const { screens } = project;
+  const demoUrl = project.demoUrl?.trim() ?? "";
 
   const metaPills = [
     { label: "EVENT", value: dossier.meta.event },
@@ -146,70 +239,7 @@ function FlagshipDossierContent({ project }: { project: FlagshipProject }) {
       </section>
 
       {/* 2. Interactive Screenshot Viewer */}
-      {activeScreen && (
-        <section className="bg-white border-2 border-[#121212] rounded-[24px] p-4 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#121212]/60">
-              INTERFACE_CAPTURES // {activeScreen.id} OF {String(screens.length).padStart(2, "0")}
-            </span>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EBEAE4] border border-[#121212] text-[#121212]">
-              {activeScreen.label}
-            </span>
-          </div>
-
-          <div className="relative aspect-[16/10] w-full bg-[#0d0d0d] rounded-[18px] border-2 border-[#121212] overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeScreen.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="relative w-full h-full"
-              >
-                <Image
-                  src={activeScreen.src}
-                  alt={`${project.title} — ${activeScreen.label}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 960px"
-                  className="object-contain"
-                  priority={activeScreenIdx === 0}
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div className="flex flex-wrap gap-2 mt-4" role="tablist" aria-label="Project screenshots">
-            {screens.map((screen, idx) => {
-              const isActive = idx === activeScreenIdx;
-              return (
-                <button
-                  key={screen.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveScreenIdx(idx)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-[#121212] font-mono text-xs font-bold transition-colors cursor-pointer ${
-                    isActive
-                      ? "bg-[#121212] text-white"
-                      : "bg-[#EBEAE4] text-[#121212] hover:bg-white"
-                  }`}
-                >
-                  <span
-                    className={`w-2 h-2 rounded-full ${isActive ? "bg-[#31b497]" : "bg-[#121212]/30"}`}
-                    aria-hidden="true"
-                  />
-                  <span>{`${screen.id} // ${screen.label}`}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <p className="mt-3 rounded-[14px] bg-[#EBEAE4] border border-[#121212]/25 px-4 py-3 text-sm text-[#121212]/80 leading-relaxed">
-            {activeScreen.caption}
-          </p>
-        </section>
-      )}
+      <ScreenshotViewer title={project.title} accent={project.accent} screens={screens} />
 
       {/* 3. 01 · Idea, Problem & Innovation */}
       <section className="space-y-4">
@@ -575,9 +605,9 @@ function FlagshipDossierContent({ project }: { project: FlagshipProject }) {
           </div>
         </details>
 
-        {project.demoUrl.trim().length > 0 && (
+        {demoUrl.length > 0 && (
           <a
-            href={project.demoUrl}
+            href={demoUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-between gap-4 bg-[#121212] text-white border-2 border-[#121212] rounded-[24px] px-6 py-4 hover:bg-[#31b497] hover:text-[#121212] transition-colors group"
@@ -597,6 +627,174 @@ function FlagshipDossierContent({ project }: { project: FlagshipProject }) {
           </a>
         )}
       </section>
+    </div>
+  );
+}
+
+function FlagshipCaseStudyContent({ project }: { project: FlagshipProject }) {
+  const liveUrl = project.liveUrl?.trim() ?? "";
+  const githubUrl = project.githubUrl?.trim() ?? "";
+  const demoUrl = project.demoUrl?.trim() ?? "";
+  const hasLinks = liveUrl.length > 0 || githubUrl.length > 0 || demoUrl.length > 0;
+
+  return (
+    <div className="p-4 sm:p-6 md:p-8 space-y-6">
+      {/* Hero Card */}
+      <section className="bg-white border-2 border-[#121212] rounded-[24px] p-5 sm:p-6 md:p-8 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className="w-3 h-3 rounded-full border border-[#121212] shrink-0"
+              style={{ backgroundColor: project.accent }}
+              aria-hidden="true"
+            />
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EBEAE4] border border-[#121212] font-mono text-[11px] font-bold uppercase tracking-wider text-[#121212]">
+              {`${project.index} // ${project.category}`}
+            </span>
+          </div>
+          <span
+            className="font-mono text-xs font-bold px-3 py-1 rounded-full text-[#121212] border-2 border-[#121212]"
+            style={{ backgroundColor: project.accent }}
+          >
+            {project.year}
+          </span>
+        </div>
+
+        <div className="space-y-2">
+          <h2
+            id="dossier-modal-title"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#121212] leading-tight"
+          >
+            {project.title}
+          </h2>
+          <p className="font-mono text-xs sm:text-sm text-[#121212]/60">{project.role}</p>
+        </div>
+
+        <p className="text-base md:text-lg text-[#121212]/80 leading-relaxed max-w-3xl">
+          {project.tagline}
+        </p>
+
+        <div className="flex flex-wrap gap-2">
+          {project.techStack.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-full border border-[#121212] bg-[#F4F3EE] px-3 py-1 font-mono text-xs font-medium text-[#121212]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {hasLinks && (
+          <div className="flex flex-wrap gap-3 pt-2">
+            {liveUrl.length > 0 && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#121212] text-white border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#31b497] hover:text-[#121212] transition-colors"
+              >
+                <span>Live Site</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+            {githubUrl.length > 0 && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#121212] hover:text-white transition-colors"
+              >
+                <GithubIcon className="w-4 h-4" />
+                <span>GitHub</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+            {demoUrl.length > 0 && (
+              <a
+                href={demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#f97316] hover:text-[#121212] transition-colors"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Demo Video</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* Interactive Screenshot Viewer */}
+      <ScreenshotViewer
+        title={project.title}
+        accent={project.accent}
+        screens={project.screens}
+      />
+
+      {/* Highlights */}
+      {project.highlights && (
+        <div className="space-y-4">
+          <section className="bg-[#121212] text-white border-2 border-[#121212] rounded-[24px] p-5 sm:p-6 md:p-7 space-y-3">
+            <div className="flex items-center gap-2.5">
+              <span
+                className="block h-1.5 w-8 rounded-full"
+                style={{ backgroundColor: project.accent }}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-white/65">
+                Case Study Overview
+              </span>
+            </div>
+            <p className="text-sm sm:text-base md:text-lg text-white/90 leading-relaxed">
+              {project.highlights.summary}
+            </p>
+          </section>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <section className="bg-white border-2 border-[#121212] rounded-[24px] p-5 sm:p-6 flex flex-col gap-3">
+              <span
+                className="self-start font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full text-[#121212] border border-[#121212]"
+                style={{ backgroundColor: project.accent }}
+              >
+                Key Features
+              </span>
+              <h3 className="text-lg font-bold text-[#121212]">What It Delivers</h3>
+              <ul className="space-y-2.5 text-sm text-[#121212]/80 leading-relaxed">
+                {project.highlights.keyFeatures.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2.5">
+                    <span
+                      className="mt-2 w-1.5 h-1.5 rounded-full shrink-0 border border-[#121212]/40"
+                      style={{ backgroundColor: project.accent }}
+                      aria-hidden="true"
+                    />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="bg-white border-2 border-[#121212] rounded-[24px] p-5 sm:p-6 flex flex-col gap-3">
+              <span className="self-start font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#121212] text-white">
+                Architecture
+              </span>
+              <h3 className="text-lg font-bold text-[#121212]">Build &amp; Delivery</h3>
+              <ul className="space-y-2.5 text-sm text-[#121212]/80 leading-relaxed">
+                {project.highlights.architecture.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span
+                      className="mt-2 w-1.5 h-1.5 rounded-full bg-[#121212] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -693,7 +891,9 @@ export function ProjectDossierModal({
   }, [isOpen, onClose]);
 
   const headerLabel = flagshipProject
-    ? `${flagshipProject.dossier.meta.psId} // PROJECT DOSSIER`
+    ? flagshipProject.dossier
+      ? `${flagshipProject.dossier.meta.psId} // PROJECT DOSSIER`
+      : `${flagshipProject.index} // ${flagshipProject.category}`
     : archiveProject
       ? `ARCHIVE_${archiveProject.index} // ${archiveProject.category.toUpperCase()}`
       : "";
@@ -747,7 +947,15 @@ export function ProjectDossierModal({
             </div>
 
             {flagshipProject ? (
-              <FlagshipDossierContent key={flagshipProject.id} project={flagshipProject} />
+              flagshipProject.dossier ? (
+                <FlagshipDossierContent
+                  key={flagshipProject.id}
+                  project={flagshipProject}
+                  dossier={flagshipProject.dossier}
+                />
+              ) : (
+                <FlagshipCaseStudyContent key={flagshipProject.id} project={flagshipProject} />
+              )
             ) : archiveProject ? (
               <ArchivePreviewContent key={archiveProject.id} project={archiveProject} />
             ) : null}

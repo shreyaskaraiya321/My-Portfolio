@@ -770,43 +770,50 @@ const GithubIcon = (props)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b
 _c = GithubIcon;
 const CARD_BASE = "rounded-[28px] bg-white border-2 border-[#121212] shadow-[6px_6px_0_0_#121212]";
 const CARD_LIFT = "transition-all duration-200 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[8px_8px_0_0_#121212]";
-function FlagshipShowcaseItem({ project, onOpenDossier }) {
+function FlagshipProjectBlock({ project, onOpenDossier }) {
     _s();
-    const [activeIndex, setActiveIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
+    const [activeScreenIndex, setActiveScreenIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
     const [mobileIndex, setMobileIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
     const desktopCardRefs = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])([]);
     const mobileStripRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const mobileCardRefs = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])([]);
-    const hasDemo = project.demoUrl.trim().length > 0;
-    const hasGithub = project.githubUrl.trim().length > 0;
+    const hasMultipleScreens = project.screens.length > 1;
+    const liveUrl = project.liveUrl?.trim() ?? "";
+    const demoUrl = project.demoUrl?.trim() ?? "";
+    const githubUrl = project.githubUrl?.trim() ?? "";
+    const hasLive = liveUrl.length > 0;
+    const hasDemo = demoUrl.length > 0;
+    const hasGithub = githubUrl.length > 0;
+    const exploreLabel = project.dossier ? "Explore Full Dossier" : "Explore Details";
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
-        "FlagshipShowcaseItem.useEffect": ()=>{
+        "FlagshipProjectBlock.useEffect": ()=>{
+            if (!hasMultipleScreens) return;
             const cards = desktopCardRefs.current.filter({
-                "FlagshipShowcaseItem.useEffect.cards": (el)=>el !== null
-            }["FlagshipShowcaseItem.useEffect.cards"]);
-            if (cards.length === 0) return;
+                "FlagshipProjectBlock.useEffect.cards": (el)=>el !== null
+            }["FlagshipProjectBlock.useEffect.cards"]);
+            if (cards.length <= 1) return;
             const ratios = new Map();
             const observer = new IntersectionObserver({
-                "FlagshipShowcaseItem.useEffect": (entries)=>{
+                "FlagshipProjectBlock.useEffect": (entries)=>{
                     for (const entry of entries){
                         ratios.set(entry.target, entry.intersectionRatio);
                     }
                     let bestIdx = -1;
                     let bestRatio = 0;
                     cards.forEach({
-                        "FlagshipShowcaseItem.useEffect": (card, idx)=>{
+                        "FlagshipProjectBlock.useEffect": (card, idx)=>{
                             const ratio = ratios.get(card) ?? 0;
                             if (ratio > bestRatio) {
                                 bestRatio = ratio;
                                 bestIdx = idx;
                             }
                         }
-                    }["FlagshipShowcaseItem.useEffect"]);
+                    }["FlagshipProjectBlock.useEffect"]);
                     if (bestIdx !== -1) {
-                        setActiveIndex(bestIdx);
+                        setActiveScreenIndex(bestIdx);
                     }
                 }
-            }["FlagshipShowcaseItem.useEffect"], {
+            }["FlagshipProjectBlock.useEffect"], {
                 rootMargin: "-20% 0px -25% 0px",
                 threshold: [
                     0,
@@ -818,17 +825,18 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                 ]
             });
             cards.forEach({
-                "FlagshipShowcaseItem.useEffect": (card)=>observer.observe(card)
-            }["FlagshipShowcaseItem.useEffect"]);
+                "FlagshipProjectBlock.useEffect": (card)=>observer.observe(card)
+            }["FlagshipProjectBlock.useEffect"]);
             return ({
-                "FlagshipShowcaseItem.useEffect": ()=>observer.disconnect()
-            })["FlagshipShowcaseItem.useEffect"];
+                "FlagshipProjectBlock.useEffect": ()=>observer.disconnect()
+            })["FlagshipProjectBlock.useEffect"];
         }
-    }["FlagshipShowcaseItem.useEffect"], [
+    }["FlagshipProjectBlock.useEffect"], [
+        hasMultipleScreens,
         project.screens.length
     ]);
     const scrollToDesktopScreen = (idx)=>{
-        setActiveIndex(idx);
+        setActiveScreenIndex(idx);
         const target = desktopCardRefs.current[idx];
         if (target) {
             target.scrollIntoView({
@@ -872,7 +880,7 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                 className: "hidden lg:grid lg:grid-cols-12 lg:gap-10 lg:items-start",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: `lg:col-span-5 lg:sticky lg:top-24 ${CARD_BASE} p-6 md:p-8 flex flex-col gap-5`,
+                        className: `lg:col-span-5 lg:sticky lg:top-16 ${CARD_BASE} p-5 md:p-7 flex flex-col gap-4`,
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "flex items-center justify-between gap-3",
@@ -888,7 +896,7 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                                 "aria-hidden": "true"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 136,
+                                                lineNumber: 146,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -896,38 +904,41 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                                 children: `${project.index} // ${project.category}`
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 141,
+                                                lineNumber: 151,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 135,
+                                        lineNumber: 145,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "shrink-0 font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#31b497] text-[#121212] border-2 border-[#121212]",
+                                        className: "shrink-0 font-mono text-xs font-bold px-3 py-1 rounded-full text-[#121212] border-2 border-[#121212]",
+                                        style: {
+                                            backgroundColor: project.accent
+                                        },
                                         children: project.year
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 145,
+                                        lineNumber: 155,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 134,
+                                lineNumber: 144,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "space-y-2",
+                                className: "space-y-1.5",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
                                         className: "text-3xl md:text-4xl font-bold tracking-tight text-[#121212]",
                                         children: project.title
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 151,
+                                        lineNumber: 164,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -935,181 +946,150 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                         children: project.role
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 154,
+                                        lineNumber: 167,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 150,
+                                lineNumber: 163,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "text-sm md:text-base text-[#121212]/80 leading-relaxed",
+                                className: "text-sm leading-relaxed text-[#121212]/80",
                                 children: project.tagline
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 159,
+                                lineNumber: 172,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-wrap gap-2",
+                                className: "flex flex-wrap gap-1.5",
                                 children: project.techStack.map((tech)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "rounded-full border border-[#121212] bg-[#F4F3EE] px-3 py-1 font-mono text-xs font-medium text-[#121212]",
+                                        className: "rounded-full border border-[#121212] bg-[#F4F3EE] px-2.5 py-1 font-mono text-[11px] font-medium text-[#121212]",
                                         children: tech
                                     }, tech, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 165,
+                                        lineNumber: 178,
                                         columnNumber: 15
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 163,
+                                lineNumber: 176,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "pt-4 border-t-2 border-[#121212]/10 space-y-2.5",
+                                className: "pt-3 border-t-2 border-[#121212]/10 space-y-2",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "font-mono text-[11px] font-bold uppercase tracking-widest text-[#121212]/55",
-                                        children: `SCROLL STAGE (${activeIndex + 1} / ${project.screens.length})`
+                                        className: "font-mono text-[10px] font-bold uppercase tracking-widest text-[#121212]/55",
+                                        children: hasMultipleScreens ? `SCROLL STAGE (${activeScreenIndex + 1} / ${project.screens.length})` : "SCROLL STAGE (1 / 1)"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 176,
+                                        lineNumber: 189,
                                         columnNumber: 13
                                     }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "flex flex-col gap-2",
+                                    hasMultipleScreens ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "flex flex-col gap-1.5",
                                         children: project.screens.map((screen, idx)=>{
-                                            const isActive = idx === activeIndex;
+                                            const isActive = idx === activeScreenIndex;
                                             return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                 type: "button",
                                                 onClick: ()=>scrollToDesktopScreen(idx),
                                                 "aria-current": isActive ? "step" : undefined,
-                                                className: `w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-full border-2 font-mono text-xs font-bold transition-all duration-200 cursor-pointer text-left ${isActive ? "bg-[#121212] text-white border-[#121212]" : "bg-[#F4F3EE] text-[#121212] border-[#121212]/25 hover:border-[#121212] hover:bg-white"}`,
+                                                className: `w-full flex items-center justify-between gap-3 px-3.5 py-2 rounded-full border-2 font-mono text-xs font-bold transition-all duration-200 cursor-pointer text-left ${isActive ? "bg-[#121212] text-white border-[#121212]" : "bg-[#F4F3EE] text-[#121212] border-[#121212]/25 hover:border-[#121212] hover:bg-white"}`,
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         className: "inline-flex items-center gap-2.5",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: `w-2 h-2 rounded-full shrink-0 ${isActive ? "bg-[#31b497]" : "bg-[#121212]/30"}`,
+                                                                className: "w-2 h-2 rounded-full shrink-0",
+                                                                style: {
+                                                                    backgroundColor: isActive ? project.accent : "rgba(18, 18, 18, 0.25)"
+                                                                },
                                                                 "aria-hidden": "true"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                                lineNumber: 195,
-                                                                columnNumber: 23
+                                                                lineNumber: 212,
+                                                                columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: `${screen.id} // ${screen.label}`
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                                lineNumber: 201,
-                                                                columnNumber: 23
+                                                                lineNumber: 221,
+                                                                columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                        lineNumber: 194,
-                                                        columnNumber: 21
+                                                        lineNumber: 211,
+                                                        columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: isActive ? "text-[#31b497]" : "text-[#121212]/40",
+                                                        className: "text-[10px]",
+                                                        style: {
+                                                            color: isActive ? project.accent : "rgba(18, 18, 18, 0.4)"
+                                                        },
                                                         children: isActive ? "ACTIVE" : "VIEW"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                        lineNumber: 203,
-                                                        columnNumber: 21
+                                                        lineNumber: 223,
+                                                        columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, screen.id, true, {
                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 183,
-                                                columnNumber: 19
+                                                lineNumber: 200,
+                                                columnNumber: 21
                                             }, this);
                                         })
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 179,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 175,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-wrap gap-3 pt-2",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                        type: "button",
-                                        onClick: ()=>onOpenDossier(project),
-                                        className: `inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#121212] text-white border-2 border-[#121212] shadow-[4px_4px_0_0_#31b497] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer ${CARD_LIFT} hover:shadow-[6px_6px_0_0_#31b497]`,
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                children: "Explore Full Dossier"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 219,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
-                                                className: "w-4 h-4"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 220,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 214,
-                                        columnNumber: 13
-                                    }, this),
-                                    hasDemo && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                        href: project.demoUrl,
-                                        target: "_blank",
-                                        rel: "noopener noreferrer",
-                                        className: "inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#F4F3EE] transition-colors",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                children: "Demo Video"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 230,
-                                                columnNumber: 17
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
-                                                className: "w-4 h-4"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 231,
-                                                columnNumber: 17
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 224,
+                                        lineNumber: 196,
                                         columnNumber: 15
-                                    }, this),
-                                    hasGithub && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                        href: project.githubUrl,
-                                        target: "_blank",
-                                        rel: "noopener noreferrer",
-                                        className: "inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#F4F3EE] transition-colors",
+                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        onClick: ()=>scrollToDesktopScreen(0),
+                                        "aria-current": "step",
+                                        className: "w-full flex items-center justify-between gap-3 px-3.5 py-2 rounded-full border-2 bg-[#121212] text-white border-[#121212] font-mono text-xs font-bold cursor-pointer text-left",
                                         children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(GithubIcon, {
-                                                className: "w-4 h-4"
-                                            }, void 0, false, {
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: "inline-flex items-center gap-2.5",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "w-2 h-2 rounded-full shrink-0",
+                                                        style: {
+                                                            backgroundColor: project.accent
+                                                        },
+                                                        "aria-hidden": "true"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                        lineNumber: 243,
+                                                        columnNumber: 19
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        children: "01 // Overview"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                        lineNumber: 248,
+                                                        columnNumber: 19
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
                                                 lineNumber: 242,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                children: "Code"
+                                                className: "text-[10px]",
+                                                style: {
+                                                    color: project.accent
+                                                },
+                                                children: "ACTIVE"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 243,
+                                                lineNumber: 250,
                                                 columnNumber: 17
                                             }, this)
                                         ]
@@ -1121,13 +1101,138 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 213,
+                                lineNumber: 188,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex flex-wrap gap-2.5 pt-2",
+                                children: [
+                                    hasLive && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                        href: liveUrl,
+                                        target: "_blank",
+                                        rel: "noopener noreferrer",
+                                        className: "inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#121212] text-white border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider transition-all duration-200 hover:-translate-x-[2px] hover:-translate-y-[2px]",
+                                        style: {
+                                            boxShadow: `4px 4px 0 0 ${project.accent}`
+                                        },
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                children: "Live Site"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                lineNumber: 267,
+                                                columnNumber: 17
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
+                                                className: "w-4 h-4"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                lineNumber: 268,
+                                                columnNumber: 17
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                        lineNumber: 260,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        onClick: ()=>onOpenDossier(project),
+                                        className: `inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-all duration-200 hover:-translate-x-[2px] hover:-translate-y-[2px] ${hasLive ? "bg-white text-[#121212] hover:bg-[#F4F3EE]" : "bg-[#121212] text-white"}`,
+                                        style: !hasLive ? {
+                                            boxShadow: `4px 4px 0 0 ${project.accent}`
+                                        } : undefined,
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                children: exploreLabel
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                lineNumber: 282,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
+                                                className: "w-4 h-4"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                lineNumber: 283,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                        lineNumber: 272,
+                                        columnNumber: 13
+                                    }, this),
+                                    hasGithub && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                        href: githubUrl,
+                                        target: "_blank",
+                                        rel: "noopener noreferrer",
+                                        className: "inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#F4F3EE] transition-colors",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(GithubIcon, {
+                                                className: "w-4 h-4"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                lineNumber: 293,
+                                                columnNumber: 17
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                children: "GitHub"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                lineNumber: 294,
+                                                columnNumber: 17
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
+                                                className: "w-3.5 h-3.5"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                lineNumber: 295,
+                                                columnNumber: 17
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                        lineNumber: 287,
+                                        columnNumber: 15
+                                    }, this),
+                                    hasDemo && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                        href: demoUrl,
+                                        target: "_blank",
+                                        rel: "noopener noreferrer",
+                                        className: "inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#F4F3EE] transition-colors",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                children: "Demo"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                lineNumber: 306,
+                                                columnNumber: 17
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
+                                                className: "w-3.5 h-3.5"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                lineNumber: 307,
+                                                columnNumber: 17
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                        lineNumber: 300,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                lineNumber: 258,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                        lineNumber: 133,
+                        lineNumber: 141,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1138,8 +1243,8 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                 },
                                 type: "button",
                                 onClick: ()=>onOpenDossier(project),
-                                "aria-label": `Open ${project.title} full dossier from ${screen.label}`,
-                                className: `${CARD_BASE} ${CARD_LIFT} p-3 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#31b497] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EBEAE4]`,
+                                "aria-label": `Open ${project.title} details from ${screen.label}`,
+                                className: `${CARD_BASE} ${CARD_LIFT} p-3 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121212] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EBEAE4]`,
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-[#121212]/20 bg-[#0d0d0d]",
@@ -1150,10 +1255,10 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                                 fill: true,
                                                 sizes: "(max-width: 1280px) 58vw, 720px",
                                                 className: "object-contain",
-                                                priority: idx === 0
+                                                priority: project.index === "01" && idx === 0
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 263,
+                                                lineNumber: 327,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1167,20 +1272,20 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                                         "aria-hidden": "true"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                        lineNumber: 272,
+                                                        lineNumber: 336,
                                                         columnNumber: 19
                                                     }, this),
                                                     `${screen.id} // ${screen.label}`
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 271,
+                                                lineNumber: 335,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 262,
+                                        lineNumber: 326,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1188,24 +1293,24 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                         children: screen.caption
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 280,
+                                        lineNumber: 344,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, screen.id, true, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 252,
+                                lineNumber: 316,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                        lineNumber: 250,
+                        lineNumber: 314,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                lineNumber: 131,
+                lineNumber: 139,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1225,7 +1330,7 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                         "aria-hidden": "true"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 292,
+                                        lineNumber: 356,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1233,27 +1338,30 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                         children: `${project.index} // ${project.category}`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 297,
+                                        lineNumber: 361,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 291,
+                                lineNumber: 355,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "shrink-0 font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#31b497] text-[#121212] border-2 border-[#121212]",
+                                className: "shrink-0 font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full text-[#121212] border-2 border-[#121212]",
+                                style: {
+                                    backgroundColor: project.accent
+                                },
                                 children: project.year
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 301,
+                                lineNumber: 365,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                        lineNumber: 290,
+                        lineNumber: 354,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1264,7 +1372,7 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                 children: project.title
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 307,
+                                lineNumber: 374,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1272,7 +1380,7 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                 children: project.role
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 310,
+                                lineNumber: 377,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1280,13 +1388,13 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                 children: project.tagline
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 313,
+                                lineNumber: 380,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                        lineNumber: 306,
+                        lineNumber: 373,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1296,179 +1404,260 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                 children: tech
                             }, tech, false, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 320,
+                                lineNumber: 387,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                        lineNumber: 318,
+                        lineNumber: 385,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "space-y-3",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                ref: mobileStripRef,
-                                onScroll: handleMobileStripScroll,
-                                className: "flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-1 px-1",
-                                children: project.screens.map((screen, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                        ref: (el)=>{
-                                            mobileCardRefs.current[idx] = el;
-                                        },
-                                        type: "button",
-                                        onClick: ()=>onOpenDossier(project),
-                                        className: "shrink-0 w-[90%] sm:w-[82%] snap-center text-left cursor-pointer space-y-2",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "relative aspect-[16/10] w-full rounded-[16px] overflow-hidden border-2 border-[#121212] bg-[#0d0d0d]",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                                        src: screen.src,
-                                                        alt: `${project.title} — ${screen.label}`,
-                                                        fill: true,
-                                                        sizes: "(max-width: 1024px) 90vw, 600px",
-                                                        className: "object-contain"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                        lineNumber: 347,
-                                                        columnNumber: 19
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "absolute bottom-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-white border-2 border-[#121212] font-mono text-[10px] font-bold text-[#121212]",
-                                                        children: `${screen.id} // ${screen.label}`
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                        lineNumber: 354,
-                                                        columnNumber: 19
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 346,
-                                                columnNumber: 17
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "text-xs text-[#121212]/75 leading-relaxed px-0.5",
-                                                children: screen.caption
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 358,
-                                                columnNumber: 17
-                                            }, this)
-                                        ]
-                                    }, screen.id, true, {
-                                        fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 337,
-                                        columnNumber: 15
-                                    }, this))
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 331,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-wrap items-center gap-2",
-                                children: [
-                                    project.screens.map((screen, idx)=>{
-                                        const isActive = idx === mobileIndex;
-                                        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        children: hasMultipleScreens ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    ref: mobileStripRef,
+                                    onScroll: handleMobileStripScroll,
+                                    className: "flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-1 px-1",
+                                    children: project.screens.map((screen, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                            ref: (el)=>{
+                                                mobileCardRefs.current[idx] = el;
+                                            },
                                             type: "button",
-                                            onClick: ()=>scrollToMobileScreen(idx),
-                                            "aria-label": `View screenshot ${screen.id}: ${screen.label}`,
-                                            className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 font-mono text-[11px] font-bold transition-colors cursor-pointer ${isActive ? "bg-[#121212] text-white border-[#121212]" : "bg-[#F4F3EE] text-[#121212] border-[#121212]/30"}`,
+                                            onClick: ()=>onOpenDossier(project),
+                                            className: "shrink-0 w-[90%] sm:w-[82%] snap-center text-left cursor-pointer space-y-2",
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: `w-1.5 h-1.5 rounded-full ${isActive ? "bg-[#31b497]" : "bg-[#121212]/30"}`,
-                                                    "aria-hidden": "true"
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "relative aspect-[16/10] w-full rounded-[16px] overflow-hidden border-2 border-[#121212] bg-[#0d0d0d]",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                                            src: screen.src,
+                                                            alt: `${project.title} — ${screen.label}`,
+                                                            fill: true,
+                                                            sizes: "(max-width: 1024px) 90vw, 600px",
+                                                            className: "object-contain"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                            lineNumber: 416,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border-2 border-[#121212] font-mono text-[10px] font-bold text-[#121212]",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "w-1.5 h-1.5 rounded-full",
+                                                                    style: {
+                                                                        backgroundColor: project.accent
+                                                                    },
+                                                                    "aria-hidden": "true"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                                    lineNumber: 424,
+                                                                    columnNumber: 25
+                                                                }, this),
+                                                                `${screen.id} // ${screen.label}`
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                            lineNumber: 423,
+                                                            columnNumber: 23
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                    lineNumber: 415,
+                                                    columnNumber: 21
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                    className: "text-xs text-[#121212]/75 leading-relaxed px-0.5",
+                                                    children: screen.caption
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                    lineNumber: 380,
-                                                    columnNumber: 19
-                                                }, this),
-                                                screen.id
+                                                    lineNumber: 432,
+                                                    columnNumber: 21
+                                                }, this)
                                             ]
                                         }, screen.id, true, {
                                             fileName: "[project]/src/components/ui/featured-work.tsx",
-                                            lineNumber: 369,
+                                            lineNumber: 406,
+                                            columnNumber: 19
+                                        }, this))
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/ui/featured-work.tsx",
+                                    lineNumber: 400,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "flex flex-wrap items-center gap-2",
+                                    children: [
+                                        project.screens.map((screen, idx)=>{
+                                            const isActive = idx === mobileIndex;
+                                            return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                type: "button",
+                                                onClick: ()=>scrollToMobileScreen(idx),
+                                                "aria-label": `View screenshot ${screen.id}: ${screen.label}`,
+                                                className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 font-mono text-[11px] font-bold transition-colors cursor-pointer ${isActive ? "bg-[#121212] text-white border-[#121212]" : "bg-[#F4F3EE] text-[#121212] border-[#121212]/30"}`,
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "w-1.5 h-1.5 rounded-full",
+                                                        style: {
+                                                            backgroundColor: isActive ? project.accent : "rgba(18, 18, 18, 0.3)"
+                                                        },
+                                                        "aria-hidden": "true"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                        lineNumber: 454,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    screen.id
+                                                ]
+                                            }, screen.id, true, {
+                                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                lineNumber: 443,
+                                                columnNumber: 21
+                                            }, this);
+                                        }),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "font-mono text-[10px] uppercase tracking-wider text-[#121212]/50 ml-auto",
+                                            children: `SWIPE ${mobileIndex + 1}/${project.screens.length}`
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/ui/featured-work.tsx",
+                                            lineNumber: 467,
                                             columnNumber: 17
-                                        }, this);
-                                    }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "font-mono text-[10px] uppercase tracking-wider text-[#121212]/50 ml-auto",
-                                        children: `SWIPE ${mobileIndex + 1}/${project.screens.length}`
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 390,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 365,
-                                columnNumber: 11
-                            }, this)
-                        ]
-                    }, void 0, true, {
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/ui/featured-work.tsx",
+                                    lineNumber: 439,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/ui/featured-work.tsx",
+                            lineNumber: 399,
+                            columnNumber: 13
+                        }, this) : project.screens[0] && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            onClick: ()=>onOpenDossier(project),
+                            className: "w-full text-left cursor-pointer space-y-2",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "relative aspect-[16/10] w-full rounded-[16px] overflow-hidden border-2 border-[#121212] bg-[#0d0d0d]",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                            src: project.screens[0].src,
+                                            alt: `${project.title} — ${project.screens[0].label}`,
+                                            fill: true,
+                                            sizes: "(max-width: 1024px) 92vw, 600px",
+                                            className: "object-contain"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/ui/featured-work.tsx",
+                                            lineNumber: 480,
+                                            columnNumber: 19
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border-2 border-[#121212] font-mono text-[10px] font-bold text-[#121212]",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "w-1.5 h-1.5 rounded-full",
+                                                    style: {
+                                                        backgroundColor: project.accent
+                                                    },
+                                                    "aria-hidden": "true"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/ui/featured-work.tsx",
+                                                    lineNumber: 488,
+                                                    columnNumber: 21
+                                                }, this),
+                                                `${project.screens[0].id} // ${project.screens[0].label}`
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/ui/featured-work.tsx",
+                                            lineNumber: 487,
+                                            columnNumber: 19
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/ui/featured-work.tsx",
+                                    lineNumber: 479,
+                                    columnNumber: 17
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-xs text-[#121212]/75 leading-relaxed px-0.5",
+                                    children: project.screens[0].caption
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/ui/featured-work.tsx",
+                                    lineNumber: 496,
+                                    columnNumber: 17
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/ui/featured-work.tsx",
+                            lineNumber: 474,
+                            columnNumber: 15
+                        }, this)
+                    }, void 0, false, {
                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                        lineNumber: 330,
+                        lineNumber: 397,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex flex-col sm:flex-row gap-2.5 pt-1",
+                        className: "flex flex-col sm:flex-row sm:flex-wrap gap-2.5 pt-1",
                         children: [
+                            hasLive && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                href: liveUrl,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                className: "w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-[#121212] text-white border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider active:translate-y-[1px]",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        children: "Live Site"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                        lineNumber: 513,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
+                                        className: "w-4 h-4"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                        lineNumber: 514,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                lineNumber: 507,
+                                columnNumber: 13
+                            }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
                                 onClick: ()=>onOpenDossier(project),
-                                className: "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#121212] text-white border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer active:translate-y-[1px]",
+                                className: `w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer active:translate-y-[1px] ${hasLive ? "bg-white text-[#121212]" : "bg-[#121212] text-white"}`,
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        children: "Explore Full Dossier"
+                                        children: exploreLabel
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 403,
+                                        lineNumber: 525,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 404,
+                                        lineNumber: 526,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 398,
+                                lineNumber: 518,
                                 columnNumber: 11
                             }, this),
-                            hasDemo && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                href: project.demoUrl,
-                                target: "_blank",
-                                rel: "noopener noreferrer",
-                                className: "w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        children: "Demo Video"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 414,
-                                        columnNumber: 15
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
-                                        className: "w-4 h-4"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 415,
-                                        columnNumber: 15
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 408,
-                                columnNumber: 13
-                            }, this),
                             hasGithub && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                href: project.githubUrl,
+                                href: githubUrl,
                                 target: "_blank",
                                 rel: "noopener noreferrer",
                                 className: "w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider",
@@ -1477,43 +1666,76 @@ function FlagshipShowcaseItem({ project, onOpenDossier }) {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 426,
+                                        lineNumber: 536,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        children: "Code"
+                                        children: "GitHub"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 427,
+                                        lineNumber: 537,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
+                                        className: "w-3.5 h-3.5"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                        lineNumber: 538,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 420,
+                                lineNumber: 530,
+                                columnNumber: 13
+                            }, this),
+                            hasDemo && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                href: demoUrl,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                className: "w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        children: "Demo"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                        lineNumber: 549,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
+                                        className: "w-3.5 h-3.5"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/featured-work.tsx",
+                                        lineNumber: 550,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/ui/featured-work.tsx",
+                                lineNumber: 543,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                        lineNumber: 397,
+                        lineNumber: 505,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                lineNumber: 289,
+                lineNumber: 353,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ui/featured-work.tsx",
-        lineNumber: 129,
+        lineNumber: 137,
         columnNumber: 5
     }, this);
 }
-_s(FlagshipShowcaseItem, "Hy70vSoDxl9xMoYMj/UbqNe1vr0=");
-_c1 = FlagshipShowcaseItem;
+_s(FlagshipProjectBlock, "j1MLNF3zwXReKZdMzMWtvbD0Al0=");
+_c1 = FlagshipProjectBlock;
 function FeaturedWork() {
     _s1();
     const [selectedCategory, setSelectedCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("All");
@@ -1560,7 +1782,7 @@ function FeaturedWork() {
                 className: "w-full max-w-6xl mx-auto",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "text-center mb-14 md:mb-16 px-2",
+                        className: "text-center mb-14 md:mb-20 px-2",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                                 className: "text-4xl md:text-5xl font-bold tracking-tighter text-[#121212]",
@@ -1571,13 +1793,13 @@ function FeaturedWork() {
                                         children: "Work"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 475,
+                                        lineNumber: 598,
                                         columnNumber: 22
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 474,
+                                lineNumber: 597,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1585,42 +1807,49 @@ function FeaturedWork() {
                                 children: "> Exploring the intersection of interactive design and system architecture."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 477,
+                                lineNumber: 600,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                        lineNumber: 473,
+                        lineNumber: 596,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "space-y-16 md:space-y-24",
-                        children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$projects$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["FLAGSHIP_PROJECTS"].map((project)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(FlagshipShowcaseItem, {
-                                project: project,
-                                onOpenDossier: openFlagship
+                        className: "space-y-24 md:space-y-32",
+                        children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$projects$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["FLAGSHIP_PROJECTS"].map((project, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: idx > 0 ? "border-t-2 border-dashed border-[#121212]/15 pt-16 md:pt-20" : "",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(FlagshipProjectBlock, {
+                                    project: project,
+                                    onOpenDossier: openFlagship
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/ui/featured-work.tsx",
+                                    lineNumber: 616,
+                                    columnNumber: 15
+                                }, this)
                             }, project.id, false, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 485,
+                                lineNumber: 608,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                        lineNumber: 483,
+                        lineNumber: 606,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "mt-20 md:mt-24 pt-12 border-t-2 border-[#121212]/15",
+                        className: "mt-24 md:mt-32 pt-12 border-t-2 border-[#121212]/15",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-col md:flex-row md:items-center md:justify-between gap-4",
+                                className: "max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         className: "font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#121212]/70",
                                         children: "// MORE_BUILDS_ARCHIVE"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 496,
+                                        lineNumber: 624,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1637,23 +1866,23 @@ function FeaturedWork() {
                                                 children: cat
                                             }, cat, false, {
                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 504,
+                                                lineNumber: 632,
                                                 columnNumber: 19
                                             }, this);
                                         })
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 500,
+                                        lineNumber: 628,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 495,
+                                lineNumber: 623,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6",
+                                className: "grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6 mt-6",
                                 children: filteredArchive.map((project)=>{
                                     const hasDemo = project.demoUrl.trim().length > 0;
                                     const hasGithub = project.githubUrl.trim().length > 0;
@@ -1680,16 +1909,16 @@ function FeaturedWork() {
                                                             src: project.image,
                                                             alt: project.title,
                                                             fill: true,
-                                                            sizes: "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px",
+                                                            sizes: "(max-width: 768px) 100vw, 440px",
                                                             className: "object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                            lineNumber: 546,
+                                                            lineNumber: 678,
                                                             columnNumber: 23
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                        lineNumber: 545,
+                                                        lineNumber: 677,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1700,7 +1929,7 @@ function FeaturedWork() {
                                                                 children: project.category
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                                lineNumber: 556,
+                                                                lineNumber: 688,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1708,7 +1937,7 @@ function FeaturedWork() {
                                                                 children: project.title
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                                lineNumber: 559,
+                                                                lineNumber: 691,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1716,19 +1945,19 @@ function FeaturedWork() {
                                                                 children: project.tagline
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                                lineNumber: 562,
+                                                                lineNumber: 694,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                        lineNumber: 555,
+                                                        lineNumber: 687,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 544,
+                                                lineNumber: 676,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1747,20 +1976,20 @@ function FeaturedWork() {
                                                                 "aria-hidden": "true"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                                lineNumber: 577,
+                                                                lineNumber: 709,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: "Preview"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                                lineNumber: 578,
+                                                                lineNumber: 710,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                        lineNumber: 569,
+                                                        lineNumber: 701,
                                                         columnNumber: 21
                                                     }, this),
                                                     primaryExternalUrl && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1774,14 +2003,14 @@ function FeaturedWork() {
                                                                 className: "w-3.5 h-3.5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                                lineNumber: 589,
+                                                                lineNumber: 721,
                                                                 columnNumber: 51
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: primaryExternalLabel
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                                lineNumber: 590,
+                                                                lineNumber: 722,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
@@ -1789,43 +2018,43 @@ function FeaturedWork() {
                                                                 "aria-hidden": "true"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                                lineNumber: 591,
+                                                                lineNumber: 723,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                        lineNumber: 582,
+                                                        lineNumber: 714,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                                lineNumber: 568,
+                                                lineNumber: 700,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, project.id, true, {
                                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                                        lineNumber: 530,
+                                        lineNumber: 662,
                                         columnNumber: 17
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                                lineNumber: 522,
+                                lineNumber: 650,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/featured-work.tsx",
-                        lineNumber: 494,
+                        lineNumber: 622,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                lineNumber: 471,
+                lineNumber: 594,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$project$2d$dossier$2d$modal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ProjectDossierModal"], {
@@ -1834,13 +2063,13 @@ function FeaturedWork() {
                 onClose: closeModal
             }, void 0, false, {
                 fileName: "[project]/src/components/ui/featured-work.tsx",
-                lineNumber: 602,
+                lineNumber: 734,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ui/featured-work.tsx",
-        lineNumber: 467,
+        lineNumber: 590,
         columnNumber: 5
     }, this);
 }
@@ -1848,7 +2077,7 @@ _s1(FeaturedWork, "sz6saZj9PmPF/B9XZSeQbBm4mtk=");
 _c2 = FeaturedWork;
 var _c, _c1, _c2;
 __turbopack_context__.k.register(_c, "GithubIcon");
-__turbopack_context__.k.register(_c1, "FlagshipShowcaseItem");
+__turbopack_context__.k.register(_c1, "FlagshipProjectBlock");
 __turbopack_context__.k.register(_c2, "FeaturedWork");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
@@ -4570,12 +4799,12 @@ const GithubIcon = (props)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b
             d: "M15 22v-4a4.8 4.8 0 0 0-1-3.24c3-.3 6-1.5 6-6.76a5.2 5.2 0 0 0-1.4-3.6 4.2 4.2 0 0 0-.1-3.5s-1.1-.3-3.5 1.3a11.6 11.6 0 0 0-6 0c-2.4-1.6-3.5-1.3-3.5-1.3a4.2 4.2 0 0 0-.1 3.5 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3 6.4 6 6.76a4.8 4.8 0 0 0-1 3.24v4"
         }, void 0, false, {
             fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-            lineNumber: 29,
+            lineNumber: 34,
             columnNumber: 5
         }, ("TURBOPACK compile-time value", void 0))
     }, void 0, false, {
         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-        lineNumber: 16,
+        lineNumber: 21,
         columnNumber: 3
     }, ("TURBOPACK compile-time value", void 0));
 _c = GithubIcon;
@@ -4590,11 +4819,147 @@ function splitImpactEntry(entry) {
         body: entry.slice(idx + 1).trim()
     };
 }
-function FlagshipDossierContent({ project }) {
+function ScreenshotViewer({ title, accent, screens }) {
     _s();
     const [activeScreenIdx, setActiveScreenIdx] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
-    const { dossier, screens } = project;
     const activeScreen = screens[activeScreenIdx] ?? screens[0];
+    if (!activeScreen) return null;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+        className: "bg-white border-2 border-[#121212] rounded-[24px] p-4 sm:p-6",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "flex flex-wrap items-center justify-between gap-2 mb-3",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "font-mono text-[11px] font-bold uppercase tracking-widest text-[#121212]/60",
+                        children: `INTERFACE_CAPTURES // ${activeScreen.id} OF ${String(screens.length).padStart(2, "0")}`
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 64,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EBEAE4] border border-[#121212] text-[#121212]",
+                        children: activeScreen.label
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 67,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                lineNumber: 63,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "relative aspect-[16/10] w-full bg-[#0d0d0d] rounded-[18px] border-2 border-[#121212] overflow-hidden",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
+                    mode: "wait",
+                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$motion$2f$dist$2f$es$2f$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["motion"].div, {
+                        initial: {
+                            opacity: 0
+                        },
+                        animate: {
+                            opacity: 1
+                        },
+                        exit: {
+                            opacity: 0
+                        },
+                        transition: {
+                            duration: 0.2
+                        },
+                        className: "relative w-full h-full",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                            src: activeScreen.src,
+                            alt: `${title} — ${activeScreen.label}`,
+                            fill: true,
+                            sizes: "(max-width: 768px) 100vw, 960px",
+                            className: "object-contain",
+                            priority: activeScreenIdx === 0
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                            lineNumber: 82,
+                            columnNumber: 13
+                        }, this)
+                    }, activeScreen.id, false, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 74,
+                        columnNumber: 11
+                    }, this)
+                }, void 0, false, {
+                    fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                    lineNumber: 73,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                lineNumber: 72,
+                columnNumber: 7
+            }, this),
+            screens.length > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "flex flex-wrap gap-2 mt-4",
+                role: "tablist",
+                "aria-label": "Project screenshots",
+                children: screens.map((screen, idx)=>{
+                    const isActive = idx === activeScreenIdx;
+                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        role: "tab",
+                        "aria-selected": isActive,
+                        onClick: ()=>setActiveScreenIdx(idx),
+                        className: `inline-flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-[#121212] font-mono text-xs font-bold transition-colors cursor-pointer ${isActive ? "bg-[#121212] text-white" : "bg-[#EBEAE4] text-[#121212] hover:bg-white"}`,
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "w-2 h-2 rounded-full",
+                                style: {
+                                    backgroundColor: isActive ? accent : "rgba(18, 18, 18, 0.3)"
+                                },
+                                "aria-hidden": "true"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 111,
+                                columnNumber: 17
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                children: `${screen.id} // ${screen.label}`
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 116,
+                                columnNumber: 17
+                            }, this)
+                        ]
+                    }, screen.id, true, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 99,
+                        columnNumber: 15
+                    }, this);
+                })
+            }, void 0, false, {
+                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                lineNumber: 95,
+                columnNumber: 9
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: "mt-3 rounded-[14px] bg-[#EBEAE4] border border-[#121212]/25 px-4 py-3 text-sm text-[#121212]/80 leading-relaxed",
+                children: activeScreen.caption
+            }, void 0, false, {
+                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                lineNumber: 123,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+        lineNumber: 62,
+        columnNumber: 5
+    }, this);
+}
+_s(ScreenshotViewer, "N2qa55bRHLWhnZRyiMMZ+mNLbNI=");
+_c1 = ScreenshotViewer;
+function FlagshipDossierContent({ project, dossier }) {
+    const { screens } = project;
+    const demoUrl = project.demoUrl?.trim() ?? "";
     const metaPills = [
         {
             label: "EVENT",
@@ -4713,25 +5078,25 @@ function FlagshipDossierContent({ project }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 106,
+                                        lineNumber: 199,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         children: pill.value
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 107,
+                                        lineNumber: 200,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, pill.label, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 102,
+                                lineNumber: 195,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 100,
+                        lineNumber: 193,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -4740,7 +5105,7 @@ function FlagshipDossierContent({ project }) {
                         children: project.title
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 112,
+                        lineNumber: 205,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4748,7 +5113,7 @@ function FlagshipDossierContent({ project }) {
                         children: project.tagline
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 118,
+                        lineNumber: 211,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4763,7 +5128,7 @@ function FlagshipDossierContent({ project }) {
                                         "aria-hidden": "true"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 130,
+                                        lineNumber: 223,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4771,7 +5136,7 @@ function FlagshipDossierContent({ project }) {
                                         children: kpi.value
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 134,
+                                        lineNumber: 227,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4779,158 +5144,35 @@ function FlagshipDossierContent({ project }) {
                                         children: kpi.label
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 141,
+                                        lineNumber: 234,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, kpi.label, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 126,
+                                lineNumber: 219,
                                 columnNumber: 15
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 122,
+                        lineNumber: 215,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                lineNumber: 99,
+                lineNumber: 192,
                 columnNumber: 7
             }, this),
-            activeScreen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-                className: "bg-white border-2 border-[#121212] rounded-[24px] p-4 sm:p-6",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex flex-wrap items-center justify-between gap-2 mb-3",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "font-mono text-[11px] font-bold uppercase tracking-widest text-[#121212]/60",
-                                children: [
-                                    "INTERFACE_CAPTURES // ",
-                                    activeScreen.id,
-                                    " OF ",
-                                    String(screens.length).padStart(2, "0")
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 152,
-                                columnNumber: 13
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EBEAE4] border border-[#121212] text-[#121212]",
-                                children: activeScreen.label
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 155,
-                                columnNumber: 13
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 151,
-                        columnNumber: 11
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "relative aspect-[16/10] w-full bg-[#0d0d0d] rounded-[18px] border-2 border-[#121212] overflow-hidden",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
-                            mode: "wait",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$motion$2f$dist$2f$es$2f$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["motion"].div, {
-                                initial: {
-                                    opacity: 0
-                                },
-                                animate: {
-                                    opacity: 1
-                                },
-                                exit: {
-                                    opacity: 0
-                                },
-                                transition: {
-                                    duration: 0.2
-                                },
-                                className: "relative w-full h-full",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                    src: activeScreen.src,
-                                    alt: `${project.title} — ${activeScreen.label}`,
-                                    fill: true,
-                                    sizes: "(max-width: 768px) 100vw, 960px",
-                                    className: "object-contain",
-                                    priority: activeScreenIdx === 0
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                    lineNumber: 170,
-                                    columnNumber: 17
-                                }, this)
-                            }, activeScreen.id, false, {
-                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 162,
-                                columnNumber: 15
-                            }, this)
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                            lineNumber: 161,
-                            columnNumber: 13
-                        }, this)
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 160,
-                        columnNumber: 11
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex flex-wrap gap-2 mt-4",
-                        role: "tablist",
-                        "aria-label": "Project screenshots",
-                        children: screens.map((screen, idx)=>{
-                            const isActive = idx === activeScreenIdx;
-                            return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                type: "button",
-                                role: "tab",
-                                "aria-selected": isActive,
-                                onClick: ()=>setActiveScreenIdx(idx),
-                                className: `inline-flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-[#121212] font-mono text-xs font-bold transition-colors cursor-pointer ${isActive ? "bg-[#121212] text-white" : "bg-[#EBEAE4] text-[#121212] hover:bg-white"}`,
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: `w-2 h-2 rounded-full ${isActive ? "bg-[#31b497]" : "bg-[#121212]/30"}`,
-                                        "aria-hidden": "true"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 198,
-                                        columnNumber: 19
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        children: `${screen.id} // ${screen.label}`
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 202,
-                                        columnNumber: 19
-                                    }, this)
-                                ]
-                            }, screen.id, true, {
-                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 186,
-                                columnNumber: 17
-                            }, this);
-                        })
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 182,
-                        columnNumber: 11
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "mt-3 rounded-[14px] bg-[#EBEAE4] border border-[#121212]/25 px-4 py-3 text-sm text-[#121212]/80 leading-relaxed",
-                        children: activeScreen.caption
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 208,
-                        columnNumber: 11
-                    }, this)
-                ]
-            }, void 0, true, {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ScreenshotViewer, {
+                title: project.title,
+                accent: project.accent,
+                screens: screens
+            }, void 0, false, {
                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                lineNumber: 150,
-                columnNumber: 9
+                lineNumber: 242,
+                columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
                 className: "space-y-4",
@@ -4943,7 +5185,7 @@ function FlagshipDossierContent({ project }) {
                                 children: "01"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 217,
+                                lineNumber: 247,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -4951,13 +5193,13 @@ function FlagshipDossierContent({ project }) {
                                 children: "Idea, Problem & Innovation"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 220,
+                                lineNumber: 250,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 216,
+                        lineNumber: 246,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4970,7 +5212,7 @@ function FlagshipDossierContent({ project }) {
                                         children: col.tag
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 231,
+                                        lineNumber: 261,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -4978,7 +5220,7 @@ function FlagshipDossierContent({ project }) {
                                         children: col.title
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 236,
+                                        lineNumber: 266,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -4991,42 +5233,42 @@ function FlagshipDossierContent({ project }) {
                                                         "aria-hidden": "true"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 240,
+                                                        lineNumber: 270,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: item
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 244,
+                                                        lineNumber: 274,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, item, true, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 239,
+                                                lineNumber: 269,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 237,
+                                        lineNumber: 267,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, col.title, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 227,
+                                lineNumber: 257,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 225,
+                        lineNumber: 255,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                lineNumber: 215,
+                lineNumber: 245,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -5040,7 +5282,7 @@ function FlagshipDossierContent({ project }) {
                                 children: "02"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 256,
+                                lineNumber: 286,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5048,13 +5290,13 @@ function FlagshipDossierContent({ project }) {
                                 children: "Technical Architecture & Full Stack"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 259,
+                                lineNumber: 289,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 255,
+                        lineNumber: 285,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5069,7 +5311,7 @@ function FlagshipDossierContent({ project }) {
                                         children: phase.phase
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 272,
+                                        lineNumber: 302,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -5077,7 +5319,7 @@ function FlagshipDossierContent({ project }) {
                                         children: phase.title
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 279,
+                                        lineNumber: 309,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5085,19 +5327,19 @@ function FlagshipDossierContent({ project }) {
                                         children: phase.detail
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 280,
+                                        lineNumber: 310,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, phase.phase + phase.title, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 268,
+                                lineNumber: 298,
                                 columnNumber: 15
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 264,
+                        lineNumber: 294,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5110,7 +5352,7 @@ function FlagshipDossierContent({ project }) {
                                         children: group.label
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 289,
+                                        lineNumber: 319,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5120,29 +5362,29 @@ function FlagshipDossierContent({ project }) {
                                                 children: tech
                                             }, tech, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 294,
+                                                lineNumber: 324,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 292,
+                                        lineNumber: 322,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, group.label, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 288,
+                                lineNumber: 318,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 286,
+                        lineNumber: 316,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                lineNumber: 254,
+                lineNumber: 284,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -5156,7 +5398,7 @@ function FlagshipDossierContent({ project }) {
                                 children: "03"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 310,
+                                lineNumber: 340,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5164,13 +5406,13 @@ function FlagshipDossierContent({ project }) {
                                 children: "Live Dashboard Metrics & Sensitivity"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 313,
+                                lineNumber: 343,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 309,
+                        lineNumber: 339,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5187,14 +5429,14 @@ function FlagshipDossierContent({ project }) {
                                                 "aria-hidden": "true"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 322,
+                                                lineNumber: 352,
                                                 columnNumber: 15
                                             }, this),
                                             "Sample Console Readout"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 321,
+                                        lineNumber: 351,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5202,13 +5444,13 @@ function FlagshipDossierContent({ project }) {
                                         children: dossier.consoleReadout.context
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 325,
+                                        lineNumber: 355,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 320,
+                                lineNumber: 350,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5221,7 +5463,7 @@ function FlagshipDossierContent({ project }) {
                                                 children: metric.label
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 336,
+                                                lineNumber: 366,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5229,24 +5471,24 @@ function FlagshipDossierContent({ project }) {
                                                 children: metric.value
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 339,
+                                                lineNumber: 369,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, metric.label, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 332,
+                                        lineNumber: 362,
                                         columnNumber: 15
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 330,
+                                lineNumber: 360,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 319,
+                        lineNumber: 349,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5262,7 +5504,7 @@ function FlagshipDossierContent({ project }) {
                                                 children: "Composite Score / 100"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 352,
+                                                lineNumber: 382,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -5270,13 +5512,13 @@ function FlagshipDossierContent({ project }) {
                                                 children: "Frugality Meter"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 355,
+                                                lineNumber: 385,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 351,
+                                        lineNumber: 381,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5292,7 +5534,7 @@ function FlagshipDossierContent({ project }) {
                                                                 children: entry.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                                lineNumber: 361,
+                                                                lineNumber: 391,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5300,13 +5542,13 @@ function FlagshipDossierContent({ project }) {
                                                                 children: entry.score.toFixed(1)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                                lineNumber: 362,
+                                                                lineNumber: 392,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 360,
+                                                        lineNumber: 390,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5318,29 +5560,29 @@ function FlagshipDossierContent({ project }) {
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                            lineNumber: 367,
+                                                            lineNumber: 397,
                                                             columnNumber: 21
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 366,
+                                                        lineNumber: 396,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, entry.name, true, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 359,
+                                                lineNumber: 389,
                                                 columnNumber: 17
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 357,
+                                        lineNumber: 387,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 350,
+                                lineNumber: 380,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5353,7 +5595,7 @@ function FlagshipDossierContent({ project }) {
                                                 children: "Thermal Impact Share"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 380,
+                                                lineNumber: 410,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -5361,13 +5603,13 @@ function FlagshipDossierContent({ project }) {
                                                 children: "Variable Sensitivity"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 383,
+                                                lineNumber: 413,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 379,
+                                        lineNumber: 409,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5383,7 +5625,7 @@ function FlagshipDossierContent({ project }) {
                                                                 children: entry.label
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                                lineNumber: 389,
+                                                                lineNumber: 419,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5394,13 +5636,13 @@ function FlagshipDossierContent({ project }) {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                                lineNumber: 390,
+                                                                lineNumber: 420,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 388,
+                                                        lineNumber: 418,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5412,29 +5654,29 @@ function FlagshipDossierContent({ project }) {
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                            lineNumber: 395,
+                                                            lineNumber: 425,
                                                             columnNumber: 21
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 394,
+                                                        lineNumber: 424,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, entry.label, true, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 387,
+                                                lineNumber: 417,
                                                 columnNumber: 17
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 385,
+                                        lineNumber: 415,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 378,
+                                lineNumber: 408,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5447,7 +5689,7 @@ function FlagshipDossierContent({ project }) {
                                                 children: "Solar Capture"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 408,
+                                                lineNumber: 438,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5455,13 +5697,13 @@ function FlagshipDossierContent({ project }) {
                                                 children: dossier.solarCapture.total
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 411,
+                                                lineNumber: 441,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 407,
+                                        lineNumber: 437,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5469,25 +5711,25 @@ function FlagshipDossierContent({ project }) {
                                         children: dossier.solarCapture.highlight
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 415,
+                                        lineNumber: 445,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 406,
+                                lineNumber: 436,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 348,
+                        lineNumber: 378,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                lineNumber: 308,
+                lineNumber: 338,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -5501,7 +5743,7 @@ function FlagshipDossierContent({ project }) {
                                 children: "04"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 425,
+                                lineNumber: 455,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5509,13 +5751,13 @@ function FlagshipDossierContent({ project }) {
                                 children: "Feasibility, Risks & Benchmark Table"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 428,
+                                lineNumber: 458,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 424,
+                        lineNumber: 454,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5531,7 +5773,7 @@ function FlagshipDossierContent({ project }) {
                                                 children: risk.id
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 440,
+                                                lineNumber: 470,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -5539,13 +5781,13 @@ function FlagshipDossierContent({ project }) {
                                                 children: risk.title
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 443,
+                                                lineNumber: 473,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 439,
+                                        lineNumber: 469,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5556,14 +5798,14 @@ function FlagshipDossierContent({ project }) {
                                                 children: "Risk:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 446,
+                                                lineNumber: 476,
                                                 columnNumber: 17
                                             }, this),
                                             risk.challenge
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 445,
+                                        lineNumber: 475,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5574,25 +5816,25 @@ function FlagshipDossierContent({ project }) {
                                                 children: "Mitigation"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 452,
+                                                lineNumber: 482,
                                                 columnNumber: 17
                                             }, this),
                                             risk.mitigation
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 451,
+                                        lineNumber: 481,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, risk.id, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 435,
+                                lineNumber: 465,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 433,
+                        lineNumber: 463,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5611,7 +5853,7 @@ function FlagshipDossierContent({ project }) {
                                                     children: "Criterion"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                    lineNumber: 466,
+                                                    lineNumber: 496,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -5619,7 +5861,7 @@ function FlagshipDossierContent({ project }) {
                                                     children: "Generic"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                    lineNumber: 469,
+                                                    lineNumber: 499,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -5627,7 +5869,7 @@ function FlagshipDossierContent({ project }) {
                                                     children: "DIHAR Trial"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                    lineNumber: 472,
+                                                    lineNumber: 502,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -5635,18 +5877,18 @@ function FlagshipDossierContent({ project }) {
                                                     children: "ThermalSim-HA"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                    lineNumber: 475,
+                                                    lineNumber: 505,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                            lineNumber: 465,
+                                            lineNumber: 495,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 464,
+                                        lineNumber: 494,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -5658,7 +5900,7 @@ function FlagshipDossierContent({ project }) {
                                                         children: row.criterion
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 486,
+                                                        lineNumber: 516,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -5666,7 +5908,7 @@ function FlagshipDossierContent({ project }) {
                                                         children: row.generic
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 487,
+                                                        lineNumber: 517,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -5674,7 +5916,7 @@ function FlagshipDossierContent({ project }) {
                                                         children: row.dihar
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 490,
+                                                        lineNumber: 520,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -5682,40 +5924,40 @@ function FlagshipDossierContent({ project }) {
                                                         children: row.thermalSim
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 493,
+                                                        lineNumber: 523,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, row.criterion, true, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 482,
+                                                lineNumber: 512,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 480,
+                                        lineNumber: 510,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 463,
+                                lineNumber: 493,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                            lineNumber: 462,
+                            lineNumber: 492,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 461,
+                        lineNumber: 491,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                lineNumber: 423,
+                lineNumber: 453,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -5729,7 +5971,7 @@ function FlagshipDossierContent({ project }) {
                                 children: "05"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 507,
+                                lineNumber: 537,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5737,13 +5979,13 @@ function FlagshipDossierContent({ project }) {
                                 children: "Impact & Research Basis"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 510,
+                                lineNumber: 540,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 506,
+                        lineNumber: 536,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5759,7 +6001,7 @@ function FlagshipDossierContent({ project }) {
                                         "aria-hidden": "true"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 524,
+                                        lineNumber: 554,
                                         columnNumber: 17
                                     }, this),
                                     heading && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -5767,7 +6009,7 @@ function FlagshipDossierContent({ project }) {
                                         children: heading
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 528,
+                                        lineNumber: 558,
                                         columnNumber: 29
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5775,19 +6017,19 @@ function FlagshipDossierContent({ project }) {
                                         children: body
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 529,
+                                        lineNumber: 559,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, item, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 520,
+                                lineNumber: 550,
                                 columnNumber: 15
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 515,
+                        lineNumber: 545,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("details", {
@@ -5804,7 +6046,7 @@ function FlagshipDossierContent({ project }) {
                                                 children: "REFERENCES"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 538,
+                                                lineNumber: 568,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5812,26 +6054,26 @@ function FlagshipDossierContent({ project }) {
                                                 children: "DIHAR / DOE Validation References & 10 Literature Citations"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 541,
+                                                lineNumber: 571,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 537,
+                                        lineNumber: 567,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
                                         className: "w-5 h-5 text-[#121212] shrink-0 transition-transform duration-200 group-open:rotate-180"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 545,
+                                        lineNumber: 575,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 536,
+                                lineNumber: 566,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5848,7 +6090,7 @@ function FlagshipDossierContent({ project }) {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 550,
+                                                lineNumber: 580,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -5861,31 +6103,31 @@ function FlagshipDossierContent({ project }) {
                                                                 "aria-hidden": "true"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                                lineNumber: 556,
+                                                                lineNumber: 586,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: ref
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                                lineNumber: 557,
+                                                                lineNumber: 587,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, ref, true, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 555,
+                                                        lineNumber: 585,
                                                         columnNumber: 19
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 553,
+                                                lineNumber: 583,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 549,
+                                        lineNumber: 579,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5895,7 +6137,7 @@ function FlagshipDossierContent({ project }) {
                                                 children: "Literature Citations"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 563,
+                                                lineNumber: 593,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -5908,47 +6150,47 @@ function FlagshipDossierContent({ project }) {
                                                                 "aria-hidden": "true"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                                lineNumber: 569,
+                                                                lineNumber: 599,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: cite
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                                lineNumber: 570,
+                                                                lineNumber: 600,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, cite, true, {
                                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                        lineNumber: 568,
+                                                        lineNumber: 598,
                                                         columnNumber: 19
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 566,
+                                                lineNumber: 596,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 562,
+                                        lineNumber: 592,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 548,
+                                lineNumber: 578,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 535,
+                        lineNumber: 565,
                         columnNumber: 9
                     }, this),
-                    project.demoUrl.trim().length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                        href: project.demoUrl,
+                    demoUrl.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                        href: demoUrl,
                         target: "_blank",
                         rel: "noopener noreferrer",
                         className: "flex items-center justify-between gap-4 bg-[#121212] text-white border-2 border-[#121212] rounded-[24px] px-6 py-4 hover:bg-[#31b497] hover:text-[#121212] transition-colors group",
@@ -5962,12 +6204,12 @@ function FlagshipDossierContent({ project }) {
                                             className: "w-4 h-4 fill-current"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                            lineNumber: 587,
+                                            lineNumber: 617,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 586,
+                                        lineNumber: 616,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5977,7 +6219,7 @@ function FlagshipDossierContent({ project }) {
                                                 children: "Video Walkthrough"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 590,
+                                                lineNumber: 620,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5985,49 +6227,461 @@ function FlagshipDossierContent({ project }) {
                                                 children: "Watch Demo on YouTube"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                                lineNumber: 593,
+                                                lineNumber: 623,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 589,
+                                        lineNumber: 619,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 585,
+                                lineNumber: 615,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
                                 className: "w-5 h-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 596,
+                                lineNumber: 626,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 579,
+                        lineNumber: 609,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                lineNumber: 505,
+                lineNumber: 535,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-        lineNumber: 97,
+        lineNumber: 190,
         columnNumber: 5
     }, this);
 }
-_s(FlagshipDossierContent, "N2qa55bRHLWhnZRyiMMZ+mNLbNI=");
-_c1 = FlagshipDossierContent;
+_c2 = FlagshipDossierContent;
+function FlagshipCaseStudyContent({ project }) {
+    const liveUrl = project.liveUrl?.trim() ?? "";
+    const githubUrl = project.githubUrl?.trim() ?? "";
+    const demoUrl = project.demoUrl?.trim() ?? "";
+    const hasLinks = liveUrl.length > 0 || githubUrl.length > 0 || demoUrl.length > 0;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "p-4 sm:p-6 md:p-8 space-y-6",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+                className: "bg-white border-2 border-[#121212] rounded-[24px] p-5 sm:p-6 md:p-8 space-y-5",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex flex-wrap items-center justify-between gap-3",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex flex-wrap items-center gap-2",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "w-3 h-3 rounded-full border border-[#121212] shrink-0",
+                                        style: {
+                                            backgroundColor: project.accent
+                                        },
+                                        "aria-hidden": "true"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 646,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "inline-flex items-center px-3 py-1 rounded-full bg-[#EBEAE4] border border-[#121212] font-mono text-[11px] font-bold uppercase tracking-wider text-[#121212]",
+                                        children: `${project.index} // ${project.category}`
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 651,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 645,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "font-mono text-xs font-bold px-3 py-1 rounded-full text-[#121212] border-2 border-[#121212]",
+                                style: {
+                                    backgroundColor: project.accent
+                                },
+                                children: project.year
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 655,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 644,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "space-y-2",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                                id: "dossier-modal-title",
+                                className: "text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#121212] leading-tight",
+                                children: project.title
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 664,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "font-mono text-xs sm:text-sm text-[#121212]/60",
+                                children: project.role
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 670,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 663,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "text-base md:text-lg text-[#121212]/80 leading-relaxed max-w-3xl",
+                        children: project.tagline
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 673,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex flex-wrap gap-2",
+                        children: project.techStack.map((tech)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "rounded-full border border-[#121212] bg-[#F4F3EE] px-3 py-1 font-mono text-xs font-medium text-[#121212]",
+                                children: tech
+                            }, tech, false, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 679,
+                                columnNumber: 13
+                            }, this))
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 677,
+                        columnNumber: 9
+                    }, this),
+                    hasLinks && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex flex-wrap gap-3 pt-2",
+                        children: [
+                            liveUrl.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                href: liveUrl,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                className: "inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#121212] text-white border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#31b497] hover:text-[#121212] transition-colors",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        children: "Live Site"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 697,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
+                                        className: "w-4 h-4"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 698,
+                                        columnNumber: 17
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 691,
+                                columnNumber: 15
+                            }, this),
+                            githubUrl.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                href: githubUrl,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                className: "inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#121212] hover:text-white transition-colors",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(GithubIcon, {
+                                        className: "w-4 h-4"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 708,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        children: "GitHub"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 709,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
+                                        className: "w-4 h-4"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 710,
+                                        columnNumber: 17
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 702,
+                                columnNumber: 15
+                            }, this),
+                            demoUrl.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                href: demoUrl,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                className: "inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#121212] border-2 border-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#f97316] hover:text-[#121212] transition-colors",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$play$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Play$3e$__["Play"], {
+                                        className: "w-3.5 h-3.5 fill-current"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 720,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        children: "Demo Video"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 721,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
+                                        className: "w-4 h-4"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 722,
+                                        columnNumber: 17
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 714,
+                                columnNumber: 15
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 689,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                lineNumber: 643,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ScreenshotViewer, {
+                title: project.title,
+                accent: project.accent,
+                screens: project.screens
+            }, void 0, false, {
+                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                lineNumber: 730,
+                columnNumber: 7
+            }, this),
+            project.highlights && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "space-y-4",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+                        className: "bg-[#121212] text-white border-2 border-[#121212] rounded-[24px] p-5 sm:p-6 md:p-7 space-y-3",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex items-center gap-2.5",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "block h-1.5 w-8 rounded-full",
+                                        style: {
+                                            backgroundColor: project.accent
+                                        },
+                                        "aria-hidden": "true"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 741,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "font-mono text-[11px] font-bold uppercase tracking-widest text-white/65",
+                                        children: "Case Study Overview"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 746,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 740,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "text-sm sm:text-base md:text-lg text-white/90 leading-relaxed",
+                                children: project.highlights.summary
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 750,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 739,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "grid grid-cols-1 md:grid-cols-2 gap-4",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+                                className: "bg-white border-2 border-[#121212] rounded-[24px] p-5 sm:p-6 flex flex-col gap-3",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "self-start font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full text-[#121212] border border-[#121212]",
+                                        style: {
+                                            backgroundColor: project.accent
+                                        },
+                                        children: "Key Features"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 757,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                        className: "text-lg font-bold text-[#121212]",
+                                        children: "What It Delivers"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 763,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
+                                        className: "space-y-2.5 text-sm text-[#121212]/80 leading-relaxed",
+                                        children: project.highlights.keyFeatures.map((feature)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                                className: "flex items-start gap-2.5",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "mt-2 w-1.5 h-1.5 rounded-full shrink-0 border border-[#121212]/40",
+                                                        style: {
+                                                            backgroundColor: project.accent
+                                                        },
+                                                        "aria-hidden": "true"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                                        lineNumber: 767,
+                                                        columnNumber: 21
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        children: feature
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                                        lineNumber: 772,
+                                                        columnNumber: 21
+                                                    }, this)
+                                                ]
+                                            }, feature, true, {
+                                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                                lineNumber: 766,
+                                                columnNumber: 19
+                                            }, this))
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 764,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 756,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+                                className: "bg-white border-2 border-[#121212] rounded-[24px] p-5 sm:p-6 flex flex-col gap-3",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "self-start font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#121212] text-white",
+                                        children: "Architecture"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 779,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                        className: "text-lg font-bold text-[#121212]",
+                                        children: "Build & Delivery"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 782,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
+                                        className: "space-y-2.5 text-sm text-[#121212]/80 leading-relaxed",
+                                        children: project.highlights.architecture.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                                className: "flex items-start gap-2.5",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "mt-2 w-1.5 h-1.5 rounded-full bg-[#121212] shrink-0",
+                                                        "aria-hidden": "true"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                                        lineNumber: 786,
+                                                        columnNumber: 21
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        children: item
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                                        lineNumber: 790,
+                                                        columnNumber: 21
+                                                    }, this)
+                                                ]
+                                            }, item, true, {
+                                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                                lineNumber: 785,
+                                                columnNumber: 19
+                                            }, this))
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                        lineNumber: 783,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                                lineNumber: 778,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 755,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                lineNumber: 738,
+                columnNumber: 9
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+        lineNumber: 641,
+        columnNumber: 5
+    }, this);
+}
+_c3 = FlagshipCaseStudyContent;
 function ArchivePreviewContent({ project }) {
     const hasDemo = project.demoUrl.trim().length > 0;
     const hasGithub = project.githubUrl.trim().length > 0;
@@ -6045,12 +6699,12 @@ function ArchivePreviewContent({ project }) {
                     priority: true
                 }, void 0, false, {
                     fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                    lineNumber: 611,
+                    lineNumber: 809,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                lineNumber: 610,
+                lineNumber: 808,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6063,12 +6717,12 @@ function ArchivePreviewContent({ project }) {
                             children: project.category
                         }, void 0, false, {
                             fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                            lineNumber: 623,
+                            lineNumber: 821,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 622,
+                        lineNumber: 820,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6079,7 +6733,7 @@ function ArchivePreviewContent({ project }) {
                                 children: project.title
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 629,
+                                lineNumber: 827,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6087,13 +6741,13 @@ function ArchivePreviewContent({ project }) {
                                 children: project.tagline
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 635,
+                                lineNumber: 833,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 628,
+                        lineNumber: 826,
                         columnNumber: 9
                     }, this),
                     (hasDemo || hasGithub) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6110,13 +6764,13 @@ function ArchivePreviewContent({ project }) {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 650,
+                                        lineNumber: 848,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 643,
+                                lineNumber: 841,
                                 columnNumber: 15
                             }, this),
                             hasGithub && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -6129,7 +6783,7 @@ function ArchivePreviewContent({ project }) {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 660,
+                                        lineNumber: 858,
                                         columnNumber: 17
                                     }, this),
                                     "GitHub",
@@ -6137,35 +6791,35 @@ function ArchivePreviewContent({ project }) {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 662,
+                                        lineNumber: 860,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 654,
+                                lineNumber: 852,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 641,
+                        lineNumber: 839,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                lineNumber: 621,
+                lineNumber: 819,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-        lineNumber: 609,
+        lineNumber: 807,
         columnNumber: 5
     }, this);
 }
-_c2 = ArchivePreviewContent;
+_c4 = ArchivePreviewContent;
 function ProjectDossierModal({ flagshipProject, archiveProject, onClose }) {
     _s1();
     const isOpen = Boolean(flagshipProject || archiveProject);
@@ -6191,7 +6845,7 @@ function ProjectDossierModal({ flagshipProject, archiveProject, onClose }) {
         isOpen,
         onClose
     ]);
-    const headerLabel = flagshipProject ? `${flagshipProject.dossier.meta.psId} // PROJECT DOSSIER` : archiveProject ? `ARCHIVE_${archiveProject.index} // ${archiveProject.category.toUpperCase()}` : "";
+    const headerLabel = flagshipProject ? flagshipProject.dossier ? `${flagshipProject.dossier.meta.psId} // PROJECT DOSSIER` : `${flagshipProject.index} // ${flagshipProject.category}` : archiveProject ? `ARCHIVE_${archiveProject.index} // ${archiveProject.category.toUpperCase()}` : "";
     const modalKey = flagshipProject ? `flagship-${flagshipProject.id}` : archiveProject ? `archive-${archiveProject.id}` : "closed";
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
         children: isOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$motion$2f$dist$2f$es$2f$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["motion"].div, {
@@ -6246,7 +6900,7 @@ function ProjectDossierModal({ flagshipProject, archiveProject, onClose }) {
                                 children: headerLabel
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 736,
+                                lineNumber: 936,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6258,7 +6912,7 @@ function ProjectDossierModal({ flagshipProject, archiveProject, onClose }) {
                                         children: "CLOSE"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 744,
+                                        lineNumber: 944,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
@@ -6266,58 +6920,67 @@ function ProjectDossierModal({ flagshipProject, archiveProject, onClose }) {
                                         "aria-hidden": "true"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                        lineNumber: 745,
+                                        lineNumber: 945,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                                lineNumber: 739,
+                                lineNumber: 939,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 735,
+                        lineNumber: 935,
                         columnNumber: 13
                     }, this),
-                    flagshipProject ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(FlagshipDossierContent, {
+                    flagshipProject ? flagshipProject.dossier ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(FlagshipDossierContent, {
+                        project: flagshipProject,
+                        dossier: flagshipProject.dossier
+                    }, flagshipProject.id, false, {
+                        fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
+                        lineNumber: 951,
+                        columnNumber: 17
+                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(FlagshipCaseStudyContent, {
                         project: flagshipProject
                     }, flagshipProject.id, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 750,
-                        columnNumber: 15
+                        lineNumber: 957,
+                        columnNumber: 17
                     }, this) : archiveProject ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ArchivePreviewContent, {
                         project: archiveProject
                     }, archiveProject.id, false, {
                         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                        lineNumber: 752,
+                        lineNumber: 960,
                         columnNumber: 15
                     }, this) : null
                 ]
             }, modalKey, true, {
                 fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-                lineNumber: 724,
+                lineNumber: 924,
                 columnNumber: 11
             }, this)
         }, "project-dossier-backdrop", false, {
             fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-            lineNumber: 710,
+            lineNumber: 910,
             columnNumber: 9
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/ui/project-dossier-modal.tsx",
-        lineNumber: 708,
+        lineNumber: 908,
         columnNumber: 5
     }, this);
 }
 _s1(ProjectDossierModal, "OD7bBpZva5O2jO+Puf00hKivP7c=");
-_c3 = ProjectDossierModal;
-var _c, _c1, _c2, _c3;
+_c5 = ProjectDossierModal;
+var _c, _c1, _c2, _c3, _c4, _c5;
 __turbopack_context__.k.register(_c, "GithubIcon");
-__turbopack_context__.k.register(_c1, "FlagshipDossierContent");
-__turbopack_context__.k.register(_c2, "ArchivePreviewContent");
-__turbopack_context__.k.register(_c3, "ProjectDossierModal");
+__turbopack_context__.k.register(_c1, "ScreenshotViewer");
+__turbopack_context__.k.register(_c2, "FlagshipDossierContent");
+__turbopack_context__.k.register(_c3, "FlagshipCaseStudyContent");
+__turbopack_context__.k.register(_c4, "ArchivePreviewContent");
+__turbopack_context__.k.register(_c5, "ProjectDossierModal");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }
@@ -6333,11 +6996,56 @@ __turbopack_context__.s([
 ]);
 const FLAGSHIP_PROJECTS = [
     {
-        id: "thermalsim-ha",
+        id: "flash-ai",
         index: "01",
-        category: "SIH_2026 · DESKTOP_AI",
+        category: "AI · NEXT.JS",
         year: "2026",
         accent: "#31b497",
+        title: "Flash AI",
+        role: "Full-Stack AI Application · Personal Build",
+        tagline: "Free AI flashcard generator turning raw notes, PDFs, or any topic into interactive study decks with keyboard-first review and one-click Anki, CSV, and JSON exports.",
+        techStack: [
+            "Next.js",
+            "TypeScript",
+            "AI / LLM",
+            "Tailwind CSS"
+        ],
+        liveUrl: "https://flash-card-ai-ruddy.vercel.app/",
+        githubUrl: "https://github.com/shreyaskaraiya321/Flash-Card-AI",
+        screens: [
+            {
+                id: "01",
+                label: "AI Deck Generator",
+                src: "/images/flashai.png",
+                caption: "Multi-input generator supporting raw pasted notes, PDF document uploads, and direct topic prompts."
+            },
+            {
+                id: "02",
+                label: "Deck Configuration",
+                src: "/images/flashai01.png",
+                caption: "Granular controls for card count (5 / 10 / 15 / 20), difficulty level (Beginner / Intermediate / Advanced), and card style (Q&A, Term→Definition, Fill-in-the-blank)."
+            }
+        ],
+        highlights: {
+            summary: "Built to eliminate manual flashcard creation by turning lecture notes, PDFs, and study topics into structured, review-ready decks in seconds.",
+            keyFeatures: [
+                "Three input modes: Paste raw text, upload PDF documents, or generate directly from a topic prompt.",
+                "Dual Study & Grid review modes with live deck progress tracking.",
+                "Keyboard-driven active recall controls (Space = flip, ←/→ = navigate, G = Got it, B = Still learning).",
+                "Portable study decks with instant JSON, CSV, and Anki export."
+            ],
+            architecture: [
+                "Next.js full-stack app deployed on Vercel with fast server-side parsing and structured AI card generation.",
+                "Minimal dark monochrome UI designed for low-fatigue, distraction-free study sessions."
+            ]
+        }
+    },
+    {
+        id: "thermalsim-ha",
+        index: "02",
+        category: "SIH_2026 · DESKTOP_AI",
+        year: "2026",
+        accent: "#f97316",
         title: "ThermalSim-HA",
         role: "Frontend & Desktop UI · Team AngryBirds (ID 133287)",
         tagline: "Offline, AI-augmented passive shelter design engine built for Smart India Hackathon 2026 (PS SIH26051) to model high-altitude thermal performance in Ladakh in under a second.",
@@ -6566,22 +7274,90 @@ const FLAGSHIP_PROJECTS = [
                 ]
             }
         }
+    },
+    {
+        id: "flashmedia",
+        index: "03",
+        category: "CLIENT WEBSITE · FREELANCE",
+        year: "2026",
+        accent: "#e9b50b",
+        title: "Flash Media",
+        role: "Frontend & Brand Web Development · Client",
+        tagline: "Editorial portfolio and production showcase built for Flash Media, an independent film production house.",
+        techStack: [
+            "Next.js / Web",
+            "Responsive UI",
+            "Editorial Design",
+            "SEO"
+        ],
+        liveUrl: "https://flashmediaproduction.in",
+        githubUrl: "",
+        screens: [
+            {
+                id: "01",
+                label: "Hero & Showcase",
+                src: "/images/flashmedia.jpg",
+                caption: "Editorial landing experience highlighting independent film work, bold typography, and client inquiry flow."
+            }
+        ],
+        highlights: {
+            summary: "Client website built for Flash Media, an independent film production house, delivering a high-contrast showcase and live deployment optimized for search discoverability.",
+            keyFeatures: [
+                "Editorial typography and dark presentation tailored to independent film work.",
+                "Dedicated portfolio showcase for production projects.",
+                "Responsive layout across desktop and mobile screens.",
+                "Direct client inquiry flow with configured domain and live SEO setup."
+            ],
+            architecture: [
+                "End-to-end client delivery covering UI implementation, domain configuration, and production deployment.",
+                "Search-optimized page structure and lightweight responsive presentation."
+            ]
+        }
+    },
+    {
+        id: "usafe",
+        index: "04",
+        category: "CLIENT WEBSITE · FREELANCE",
+        year: "2026",
+        accent: "#31b497",
+        title: "U-Safe Solutions",
+        role: "Web Development & Content Architecture · Client",
+        tagline: "Commercial website for U-Safe Solutions Inc., presenting food safety sanitation chemicals, equipment sales, and onsite microbial air sampling services.",
+        techStack: [
+            "Web Development",
+            "Client Delivery",
+            "Information Architecture",
+            "SEO"
+        ],
+        liveUrl: "https://usafe-solutions.com",
+        githubUrl: "",
+        screens: [
+            {
+                id: "01",
+                label: "Services & Catalog",
+                src: "/images/usafe.png",
+                caption: "Clean B2B service navigation covering food manufacturing sanitation products, chemicals, and onsite services."
+            }
+        ],
+        highlights: {
+            summary: "Commercial client site engineered for U-Safe Solutions Inc. to organize food safety sanitation products, equipment, and onsite services into a clear B2B web presence.",
+            keyFeatures: [
+                "Clear B2B service catalog spanning sanitation chemicals and equipment sales.",
+                "Dedicated pages for food safety and onsite microbial air sampling services.",
+                "Clean, conversion-focused navigation for commercial buyers.",
+                "SEO-configured live deployment with custom domain setup."
+            ],
+            architecture: [
+                "Full freelance delivery covering site build, domain configuration, and search optimization.",
+                "Structured information architecture designed for quick B2B service discovery."
+            ]
+        }
     }
 ];
 const ARCHIVE_PROJECTS = [
     {
-        id: "dreamscape",
-        index: "01",
-        title: "DreamScape Wallpapers",
-        category: "Web · WordPress",
-        tagline: "Digital Wallpaper Gallery",
-        image: "/images/dreamscape.jpg",
-        demoUrl: "https://dev-dream-scape-wallpapers.pantheonsite.io/",
-        githubUrl: ""
-    },
-    {
         id: "squadlink",
-        index: "02",
+        index: "01",
         title: "SquadLink",
         category: "Platform · Web App",
         tagline: "Esports & Gaming Identity Platform",
@@ -6590,34 +7366,14 @@ const ARCHIVE_PROJECTS = [
         githubUrl: ""
     },
     {
-        id: "usafe",
-        index: "03",
-        title: "U-Safe Solutions",
-        category: "Client Website · Freelance",
-        tagline: "Food Safety & Sanitation",
-        image: "/images/usafe.png",
-        demoUrl: "https://usafe-solutions.com",
+        id: "dreamscape",
+        index: "02",
+        title: "DreamScape Wallpapers",
+        category: "Web · WordPress",
+        tagline: "Digital Wallpaper Gallery",
+        image: "/images/dreamscape.jpg",
+        demoUrl: "https://dev-dream-scape-wallpapers.pantheonsite.io/",
         githubUrl: ""
-    },
-    {
-        id: "flashmedia",
-        index: "04",
-        title: "Flash Media",
-        category: "Client Website · Freelance",
-        tagline: "Independent Film Production",
-        image: "/images/flashmedia.jpg",
-        demoUrl: "https://flashmediaproduction.in",
-        githubUrl: ""
-    },
-    {
-        id: "flash-ai",
-        index: "05",
-        title: "Flash AI",
-        category: "AI · Next.js",
-        tagline: "Free AI Flashcard Generator from PDF & Text",
-        image: "/images/flashai.png",
-        demoUrl: "",
-        githubUrl: "https://github.com/shreyaskaraiya321/Flash-Card-AI"
     }
 ];
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {

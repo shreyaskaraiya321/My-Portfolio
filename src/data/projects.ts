@@ -72,6 +72,12 @@ export interface ProjectDossier {
   };
 }
 
+export interface ProjectHighlights {
+  summary: string;
+  keyFeatures: string[];
+  architecture: string[];
+}
+
 export interface FlagshipProject {
   id: string;
   index: string;
@@ -82,10 +88,12 @@ export interface FlagshipProject {
   role: string;
   tagline: string;
   techStack: string[];
-  demoUrl: string;
-  githubUrl: string;
+  liveUrl?: string;
+  demoUrl?: string;
+  githubUrl?: string;
   screens: ProjectScreen[];
-  dossier: ProjectDossier;
+  dossier?: ProjectDossier;
+  highlights?: ProjectHighlights;
 }
 
 export interface ArchiveProject {
@@ -101,11 +109,55 @@ export interface ArchiveProject {
 
 export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
-    id: "thermalsim-ha",
+    id: "flash-ai",
     index: "01",
-    category: "SIH_2026 · DESKTOP_AI",
+    category: "AI · NEXT.JS",
     year: "2026",
     accent: "#31b497",
+    title: "Flash AI",
+    role: "Full-Stack AI Application · Personal Build",
+    tagline:
+      "Free AI flashcard generator turning raw notes, PDFs, or any topic into interactive study decks with keyboard-first review and one-click Anki, CSV, and JSON exports.",
+    techStack: ["Next.js", "TypeScript", "AI / LLM", "Tailwind CSS"],
+    liveUrl: "https://flash-card-ai-ruddy.vercel.app/",
+    githubUrl: "https://github.com/shreyaskaraiya321/Flash-Card-AI",
+    screens: [
+      {
+        id: "01",
+        label: "AI Deck Generator",
+        src: "/images/flashai.png",
+        caption:
+          "Multi-input generator supporting raw pasted notes, PDF document uploads, and direct topic prompts.",
+      },
+      {
+        id: "02",
+        label: "Deck Configuration",
+        src: "/images/flashai01.png",
+        caption:
+          "Granular controls for card count (5 / 10 / 15 / 20), difficulty level (Beginner / Intermediate / Advanced), and card style (Q&A, Term→Definition, Fill-in-the-blank).",
+      },
+    ],
+    highlights: {
+      summary:
+        "Built to eliminate manual flashcard creation by turning lecture notes, PDFs, and study topics into structured, review-ready decks in seconds.",
+      keyFeatures: [
+        "Three input modes: Paste raw text, upload PDF documents, or generate directly from a topic prompt.",
+        "Dual Study & Grid review modes with live deck progress tracking.",
+        "Keyboard-driven active recall controls (Space = flip, ←/→ = navigate, G = Got it, B = Still learning).",
+        "Portable study decks with instant JSON, CSV, and Anki export.",
+      ],
+      architecture: [
+        "Next.js full-stack app deployed on Vercel with fast server-side parsing and structured AI card generation.",
+        "Minimal dark monochrome UI designed for low-fatigue, distraction-free study sessions.",
+      ],
+    },
+  },
+  {
+    id: "thermalsim-ha",
+    index: "02",
+    category: "SIH_2026 · DESKTOP_AI",
+    year: "2026",
+    accent: "#f97316",
     title: "ThermalSim-HA",
     role: "Frontend & Desktop UI · Team AngryBirds (ID 133287)",
     tagline:
@@ -292,22 +344,86 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       },
     },
   },
+  {
+    id: "flashmedia",
+    index: "03",
+    category: "CLIENT WEBSITE · FREELANCE",
+    year: "2026",
+    accent: "#e9b50b",
+    title: "Flash Media",
+    role: "Frontend & Brand Web Development · Client",
+    tagline:
+      "Editorial portfolio and production showcase built for Flash Media, an independent film production house.",
+    techStack: ["Next.js / Web", "Responsive UI", "Editorial Design", "SEO"],
+    liveUrl: "https://flashmediaproduction.in",
+    githubUrl: "",
+    screens: [
+      {
+        id: "01",
+        label: "Hero & Showcase",
+        src: "/images/flashmedia.jpg",
+        caption:
+          "Editorial landing experience highlighting independent film work, bold typography, and client inquiry flow.",
+      },
+    ],
+    highlights: {
+      summary:
+        "Client website built for Flash Media, an independent film production house, delivering a high-contrast showcase and live deployment optimized for search discoverability.",
+      keyFeatures: [
+        "Editorial typography and dark presentation tailored to independent film work.",
+        "Dedicated portfolio showcase for production projects.",
+        "Responsive layout across desktop and mobile screens.",
+        "Direct client inquiry flow with configured domain and live SEO setup.",
+      ],
+      architecture: [
+        "End-to-end client delivery covering UI implementation, domain configuration, and production deployment.",
+        "Search-optimized page structure and lightweight responsive presentation.",
+      ],
+    },
+  },
+  {
+    id: "usafe",
+    index: "04",
+    category: "CLIENT WEBSITE · FREELANCE",
+    year: "2026",
+    accent: "#31b497",
+    title: "U-Safe Solutions",
+    role: "Web Development & Content Architecture · Client",
+    tagline:
+      "Commercial website for U-Safe Solutions Inc., presenting food safety sanitation chemicals, equipment sales, and onsite microbial air sampling services.",
+    techStack: ["Web Development", "Client Delivery", "Information Architecture", "SEO"],
+    liveUrl: "https://usafe-solutions.com",
+    githubUrl: "",
+    screens: [
+      {
+        id: "01",
+        label: "Services & Catalog",
+        src: "/images/usafe.png",
+        caption:
+          "Clean B2B service navigation covering food manufacturing sanitation products, chemicals, and onsite services.",
+      },
+    ],
+    highlights: {
+      summary:
+        "Commercial client site engineered for U-Safe Solutions Inc. to organize food safety sanitation products, equipment, and onsite services into a clear B2B web presence.",
+      keyFeatures: [
+        "Clear B2B service catalog spanning sanitation chemicals and equipment sales.",
+        "Dedicated pages for food safety and onsite microbial air sampling services.",
+        "Clean, conversion-focused navigation for commercial buyers.",
+        "SEO-configured live deployment with custom domain setup.",
+      ],
+      architecture: [
+        "Full freelance delivery covering site build, domain configuration, and search optimization.",
+        "Structured information architecture designed for quick B2B service discovery.",
+      ],
+    },
+  },
 ];
 
 export const ARCHIVE_PROJECTS: ArchiveProject[] = [
   {
-    id: "dreamscape",
-    index: "01",
-    title: "DreamScape Wallpapers",
-    category: "Web · WordPress",
-    tagline: "Digital Wallpaper Gallery",
-    image: "/images/dreamscape.jpg",
-    demoUrl: "https://dev-dream-scape-wallpapers.pantheonsite.io/",
-    githubUrl: "",
-  },
-  {
     id: "squadlink",
-    index: "02",
+    index: "01",
     title: "SquadLink",
     category: "Platform · Web App",
     tagline: "Esports & Gaming Identity Platform",
@@ -316,33 +432,13 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     githubUrl: "",
   },
   {
-    id: "usafe",
-    index: "03",
-    title: "U-Safe Solutions",
-    category: "Client Website · Freelance",
-    tagline: "Food Safety & Sanitation",
-    image: "/images/usafe.png",
-    demoUrl: "https://usafe-solutions.com",
+    id: "dreamscape",
+    index: "02",
+    title: "DreamScape Wallpapers",
+    category: "Web · WordPress",
+    tagline: "Digital Wallpaper Gallery",
+    image: "/images/dreamscape.jpg",
+    demoUrl: "https://dev-dream-scape-wallpapers.pantheonsite.io/",
     githubUrl: "",
-  },
-  {
-    id: "flashmedia",
-    index: "04",
-    title: "Flash Media",
-    category: "Client Website · Freelance",
-    tagline: "Independent Film Production",
-    image: "/images/flashmedia.jpg",
-    demoUrl: "https://flashmediaproduction.in",
-    githubUrl: "",
-  },
-  {
-    id: "flash-ai",
-    index: "05",
-    title: "Flash AI",
-    category: "AI · Next.js",
-    tagline: "Free AI Flashcard Generator from PDF & Text",
-    image: "/images/flashai.png",
-    demoUrl: "",
-    githubUrl: "https://github.com/shreyaskaraiya321/Flash-Card-AI",
   },
 ];
