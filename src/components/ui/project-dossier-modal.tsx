@@ -6,10 +6,12 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, ChevronDown, Play, X } from "lucide-react";
 import type {
   ArchiveProject,
+  CaseStudyData,
   FlagshipProject,
   ProjectDossier,
   ProjectScreen,
 } from "@/data/projects";
+import { WorkflowDiagram } from "@/components/ui/workflow-diagram";
 
 export interface ProjectDossierModalProps {
   flagshipProject: FlagshipProject | null;
@@ -631,6 +633,203 @@ function FlagshipDossierContent({
   );
 }
 
+function FlagshipWorkflowCaseStudyContent({
+  project,
+  caseStudy,
+}: {
+  project: FlagshipProject;
+  caseStudy: CaseStudyData;
+}) {
+  const liveUrl = project.liveUrl?.trim() ?? "";
+  const githubUrl = project.githubUrl?.trim() ?? "";
+  const demoUrl = project.demoUrl?.trim() ?? "";
+  const hasLinks = liveUrl.length > 0 || githubUrl.length > 0 || demoUrl.length > 0;
+
+  const displayTitle =
+    project.id === "redline-contractlens" ? "Redline — ContractLens AI" : project.title;
+  const domainTag = (project.category.split("·").pop() ?? project.category)
+    .replace(/_/g, " ")
+    .trim();
+  const eventFull = caseStudy.meta.event
+    .replace(/\bIntl\./i, "International")
+    .toUpperCase();
+  const subtitleText = `${eventFull} ${caseStudy.meta.year} · ${domainTag.toUpperCase()}`;
+
+  const metaItems = [
+    { label: "EVENT", value: caseStudy.meta.event },
+    { label: "YEAR", value: caseStudy.meta.year },
+    { label: "ROLE", value: caseStudy.meta.role },
+    { label: "MODEL", value: caseStudy.meta.model },
+  ];
+
+  return (
+    <div className="p-4 sm:p-6 md:p-8 space-y-6">
+      {/* Header & 4-Column Meta Strip */}
+      <section className="bg-white border-2 border-[#121212] rounded-[24px] p-5 sm:p-6 md:p-8 space-y-5">
+        <div className="space-y-2">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#f97316]">
+            {subtitleText}
+          </p>
+          <h2
+            id="dossier-modal-title"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#121212] leading-tight"
+          >
+            {displayTitle}
+          </h2>
+          <p className="text-sm sm:text-base text-[#121212]/75 leading-relaxed max-w-3xl">
+            {project.tagline}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-2 border-[#121212] rounded-[18px] overflow-hidden bg-[#EBEAE4]">
+          {metaItems.map((item, idx) => (
+            <div
+              key={item.label}
+              className={`p-3.5 sm:p-4 ${
+                idx < 2 ? "border-b-2 lg:border-b-0 border-[#121212]" : ""
+              } ${
+                idx % 2 === 1 ? "border-l-2 border-[#121212]" : ""
+              } ${idx === 2 ? "lg:border-l-2 lg:border-[#121212]" : ""}`}
+            >
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#121212]/55">
+                {item.label}
+              </p>
+              <p className="text-xs sm:text-sm font-bold text-[#121212] mt-1 leading-snug">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Interactive Screenshot Switcher */}
+      <ScreenshotViewer
+        title={project.title}
+        accent={project.accent}
+        screens={project.screens}
+      />
+
+      {/* Workflow Architecture Diagram */}
+      <WorkflowDiagram workflow={caseStudy.workflow} />
+
+      {/* Overview Card */}
+      <section className="bg-white border-2 border-[#121212] rounded-[24px] shadow-[5px_5px_0_0_#121212] p-6 space-y-4">
+        <div className="flex items-center gap-2.5">
+          <span
+            className="block h-1.5 w-8 rounded-full bg-[#f97316]"
+            aria-hidden="true"
+          />
+          <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#121212]/60">
+            Overview
+          </span>
+        </div>
+        <p className="text-base sm:text-lg font-bold text-[#121212] leading-relaxed">
+          {caseStudy.overviewLead}
+        </p>
+        <p className="text-sm sm:text-base text-[#121212]/75 leading-relaxed">
+          {caseStudy.overviewDetail}
+        </p>
+      </section>
+
+      {/* System & Codebase Architecture List */}
+      <section className="bg-white border-2 border-[#121212] rounded-[24px] shadow-[5px_5px_0_0_#121212] overflow-hidden">
+        <div className="px-6 py-4 bg-[#EBEAE4] border-b-2 border-[#121212] flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#121212]">
+            System &amp; Codebase Architecture
+          </h3>
+          <span className="font-mono text-[11px] font-bold text-[#121212]/55">
+            {`${String(caseStudy.architecture.length).padStart(2, "0")} MODULES`}
+          </span>
+        </div>
+
+        <div className="divide-y-2 divide-[#121212]/15">
+          {caseStudy.architecture.map((row) => (
+            <div
+              key={row.index + row.label}
+              className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 px-6 py-5 items-start"
+            >
+              <div className="md:col-span-4 flex items-center gap-3">
+                <span className="font-mono text-sm font-bold text-[#f97316] shrink-0">
+                  {row.index}
+                </span>
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#121212]">
+                  {row.label}
+                </span>
+              </div>
+              <p className="md:col-span-8 text-sm text-[#121212]/80 leading-relaxed">
+                {row.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Stack & Focus Strip */}
+      <section className="bg-[#121212] text-white border-2 border-[#121212] rounded-[24px] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#f97316]">
+            Stack &amp; Focus
+          </span>
+          <span className="font-mono text-[10px] uppercase tracking-widest text-white/50">
+            {`${caseStudy.stack.length} TECHNOLOGIES`}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {caseStudy.stack.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-full border border-white/25 bg-[#1c1c1c] px-3.5 py-1.5 font-mono text-xs font-medium text-white/90"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {hasLinks && (
+          <div className="flex flex-wrap gap-3 pt-3 border-t border-white/15">
+            {liveUrl.length > 0 && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#f97316] text-[#121212] border-2 border-[#f97316] font-mono text-xs font-bold uppercase tracking-wider hover:bg-white hover:border-white transition-colors"
+              >
+                <span>Live Site</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+            {githubUrl.length > 0 && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-transparent text-white border-2 border-white/40 font-mono text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-[#121212] hover:border-white transition-colors"
+              >
+                <GithubIcon className="w-4 h-4" />
+                <span>GitHub</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+            {demoUrl.length > 0 && (
+              <a
+                href={demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-transparent text-white border-2 border-white/40 font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#31b497] hover:text-[#121212] hover:border-[#31b497] transition-colors"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Demo Video</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
 function FlagshipCaseStudyContent({ project }: { project: FlagshipProject }) {
   const liveUrl = project.liveUrl?.trim() ?? "";
   const githubUrl = project.githubUrl?.trim() ?? "";
@@ -893,7 +1092,9 @@ export function ProjectDossierModal({
   const headerLabel = flagshipProject
     ? flagshipProject.dossier
       ? `${flagshipProject.dossier.meta.psId} // PROJECT DOSSIER`
-      : `${flagshipProject.index} // ${flagshipProject.category}`
+      : flagshipProject.caseStudy
+        ? `${flagshipProject.index} // ${flagshipProject.title.toUpperCase()} CASE STUDY`
+        : `${flagshipProject.index} // ${flagshipProject.category}`
     : archiveProject
       ? `ARCHIVE_${archiveProject.index} // ${archiveProject.category.toUpperCase()}`
       : "";
@@ -952,6 +1153,12 @@ export function ProjectDossierModal({
                   key={flagshipProject.id}
                   project={flagshipProject}
                   dossier={flagshipProject.dossier}
+                />
+              ) : flagshipProject.caseStudy ? (
+                <FlagshipWorkflowCaseStudyContent
+                  key={flagshipProject.id}
+                  project={flagshipProject}
+                  caseStudy={flagshipProject.caseStudy}
                 />
               ) : (
                 <FlagshipCaseStudyContent key={flagshipProject.id} project={flagshipProject} />

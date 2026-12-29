@@ -55,7 +55,11 @@ function FlagshipProjectBlock({
   const hasLive = liveUrl.length > 0;
   const hasDemo = demoUrl.length > 0;
   const hasGithub = githubUrl.length > 0;
-  const exploreLabel = project.dossier ? "Explore Full Dossier" : "Explore Details";
+  const exploreLabel = project.dossier
+    ? "Explore Full Dossier"
+    : project.caseStudy
+      ? "Explore Case Study"
+      : "Explore Details";
 
   useEffect(() => {
     if (!hasMultipleScreens) return;

@@ -78,6 +78,45 @@ export interface ProjectHighlights {
   architecture: string[];
 }
 
+export interface WorkflowNode {
+  step: string;
+  title: string;
+  subtitle: string;
+  highlight?: boolean;
+  badges?: ("red" | "orange" | "yellow")[];
+}
+
+export interface WorkflowDiagram {
+  headerLeft: string;
+  headerRight: string;
+  pipelineLabel: string;
+  topNodes: WorkflowNode[];
+  bridgeLabel: string;
+  outputNodes: WorkflowNode[];
+  footerLeft: string;
+  footerRight: string;
+}
+
+export interface ArchitectureItem {
+  index: string;
+  label: string;
+  description: string;
+}
+
+export interface CaseStudyData {
+  meta: {
+    event: string;
+    year: string;
+    role: string;
+    model: string;
+  };
+  overviewLead: string;
+  overviewDetail: string;
+  workflow: WorkflowDiagram;
+  architecture: ArchitectureItem[];
+  stack: string[];
+}
+
 export interface FlagshipProject {
   id: string;
   index: string;
@@ -93,6 +132,7 @@ export interface FlagshipProject {
   githubUrl?: string;
   screens: ProjectScreen[];
   dossier?: ProjectDossier;
+  caseStudy?: CaseStudyData;
   highlights?: ProjectHighlights;
 }
 
@@ -345,8 +385,135 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     },
   },
   {
-    id: "flashmedia",
+    id: "redline-contractlens",
     index: "03",
+    category: "SOFZENIX_2026 · LEGAL_AI",
+    year: "2026",
+    accent: "#f97316",
+    title: "Redline",
+    role: "Frontend & UI Architecture · Sofzenix Intl. Hackathon 2026",
+    tagline:
+      "Monochrome AI contract risk analyzer and negotiation workspace (ContractLens AI) that scans text-layer PDFs for unfair clauses and generates severity-ranked redlines and pushback arguments.",
+    techStack: ["React", "TypeScript", "Gemini 1.5 Flash", "LangChain / Zod"],
+    liveUrl: "",
+    githubUrl: "",
+    screens: [
+      {
+        id: "01",
+        label: "Risk Intelligence Hero",
+        src: "/images/Redline01.png",
+        caption:
+          "Monochrome dark landing experience introducing automated clause auditing, negotiation posture controls, and redlined contract export.",
+      },
+      {
+        id: "02",
+        label: "Contract Upload Zone",
+        src: "/images/Redline02.png",
+        caption:
+          "Clean PDF ingestion interface with sidebar document history and configurable negotiation risk postures (Defensive / Balanced / Aggressive).",
+      },
+      {
+        id: "03",
+        label: "Split Viewer & Redlines",
+        src: "/images/Redline03.png",
+        caption:
+          "Interactive text-layer PDF viewer paired with severity-colored clause highlights (red/orange/yellow), AI counter-arguments, clause diffs, and live scratchpad.",
+      },
+    ],
+    caseStudy: {
+      meta: {
+        event: "Sofzenix Intl. Hackathon",
+        year: "2026",
+        role: "Frontend & UI Architecture",
+        model: "Gemini 1.5 Flash",
+      },
+      overviewLead:
+        "Redline (ContractLens AI) is a PDF contract analyzer and document negotiation agent built for the Sofzenix International Hackathon 2026. It scans uploaded contracts for risky or unfair terms—like lopsided compensation or non-compete clauses—and generates negotiation counter-arguments and revisions.",
+      overviewDetail:
+        "Instead of returning loose prose, the backend pairs Google Gemini 1.5 Flash and LangChain's StructuredOutputParser with strict Zod schemas so every finding extracted from text-layer PDFs arrives as deterministic, severity-ranked structured JSON.",
+      workflow: {
+        headerLeft: "01 / WORKFLOW — REDLINE PIPELINE",
+        headerRight: "NODE.JS · EXPRESS",
+        pipelineLabel: "PIPELINE · PDF UPLOAD TO REDLINED EXPORT",
+        topNodes: [
+          { step: "01 · INPUT", title: "PDF Upload", subtitle: "UploadZone.tsx" },
+          { step: "02 · PIPELINE", title: "Ingest & Parse", subtitle: "parser · search.js" },
+          {
+            step: "03 · LLM AGENT",
+            title: "Gemini 1.5 Flash",
+            subtitle: "LangChain · retry.js",
+            highlight: true,
+          },
+          {
+            step: "04 · SCHEMA",
+            title: "Zod Validated",
+            subtitle: "red / orange / yellow",
+            badges: ["red", "orange", "yellow"],
+          },
+        ],
+        bridgeLabel: "REACT + TS · useContractStore.ts",
+        outputNodes: [
+          {
+            step: "OUT A · VIEWER",
+            title: "PDF Highlights",
+            subtitle: "ContractViewer · HighlightLayer",
+          },
+          {
+            step: "OUT B · NEGOTIATE",
+            title: "Diff & Pushback",
+            subtitle: "ClauseDiff · CounterArguments",
+          },
+          {
+            step: "OUT C · EXPORT",
+            title: "Redlined File",
+            subtitle: "AiScratchpad · ExportModal",
+          },
+        ],
+        footerLeft: "WORKFLOW ARCHITECTURE · TEXT-LAYER PDF AGENT",
+        footerRight: "STRICT ZOD JSON",
+      },
+      architecture: [
+        {
+          index: "01",
+          label: "BACKEND PIPELINE",
+          description:
+            "Node.js and Express orchestrating index.js, ingestion.js, parser.js, search.js, and analyze.js, backed by utils/retry.js for resilient LLM calls and sample.pdf for repeatable testing.",
+        },
+        {
+          index: "02",
+          label: "ZOD SCHEMA",
+          description:
+            "parser.js exports documentAnalysisSchema (scratchpad_summary, general_response, findings[] with index, severity_color enum of red/orange/yellow, exact_quote, and ai_response) via StructuredOutputParser.fromZodSchema.",
+        },
+        {
+          index: "03",
+          label: "VIEWER & STATE",
+          description:
+            "React, TypeScript, and Vite shell with centralized state (useContractStore.ts, contract.ts), risk-posture selection (Defensive / Balanced / Aggressive), LandingPage, UploadZone, ContractViewer, and PDFHighlightLayer.",
+        },
+        {
+          index: "04",
+          label: "NEGOTIATION FLOW",
+          description:
+            "ClauseDiffCard for comparing clause edits, CounterArgumentsPanel for pushback points, AiScratchpad for drafting notes, and RedlinedExportModal for exporting revised contracts—plus Login, Settings, Toast, and Oxlint config.",
+        },
+      ],
+      stack: [
+        "Node.js",
+        "Express",
+        "Gemini 1.5 Flash",
+        "LangChain",
+        "Zod",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Oxlint",
+      ],
+    },
+  },
+  {
+    id: "flashmedia",
+    index: "04",
     category: "CLIENT WEBSITE · FREELANCE",
     year: "2026",
     accent: "#e9b50b",
@@ -383,7 +550,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
   {
     id: "usafe",
-    index: "04",
+    index: "05",
     category: "CLIENT WEBSITE · FREELANCE",
     year: "2026",
     accent: "#31b497",
