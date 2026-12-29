@@ -59,6 +59,7 @@ type Config = {
     band: number
     churn: number
     scale: number
+    lockToViewport: boolean
 }
 
 function clamp(v: number, lo: number, hi: number, fallback: number): number {
@@ -99,6 +100,8 @@ const RING_FRAGMENT =  `
     #define TAU 6.28318530718
 
     uniform vec2 uResolution;
+    uniform vec2 uCentre;
+    uniform float uUnit;
     uniform vec2 uPointer;
     uniform float uHold;
     uniform float uTime;
@@ -134,11 +137,11 @@ const RING_FRAGMENT =  `
     }
 
     void main() {
-        vec2 centre = uResolution * 0.5;
+        vec2 centre = uCentre;
         vec2 c = vUv * uResolution - centre;
         float radius = length(c);
 
-        float unit = min(uResolution.x, uResolution.y) * 0.5;
+        float unit = uUnit;
 
         float pitch = unit * (uCharH + uGapH);
 
@@ -230,6 +233,8 @@ class RingScene {
             fragmentShader: RING_FRAGMENT,
             uniforms: {
                 uResolution: { value: new THREE.Vector2(1, 1) },
+                uCentre: { value: new THREE.Vector2(0.5, 0.5) },
+                uUnit: { value: 0.5 },
                 uPointer: { value: new THREE.Vector2(-1e4, -1e4) },
                 uHold: { value: 0 },
                 uTime: { value: 0 },
@@ -282,6 +287,19 @@ class RingScene {
         loop()
     }
 
+    private updateLayoutUniforms() {
+        const u = this.material.uniforms
+        if (this.cfg.lockToViewport) {
+            const dpr = this.renderer.getPixelRatio()
+            const refH = Math.min(this.height, window.innerHeight * dpr)
+            u.uCentre.value.set(this.width * 0.5, this.height - refH * 0.5)
+            u.uUnit.value = Math.min(this.width, refH) * 0.5
+        } else {
+            u.uCentre.value.set(this.width * 0.5, this.height * 0.5)
+            u.uUnit.value = Math.min(this.width, this.height) * 0.5
+        }
+    }
+
     setSize(width: number, height: number) {
         if (this.disposed || width <= 0 || height <= 0) return
         this.renderer.setSize(width, height, false)
@@ -289,6 +307,7 @@ class RingScene {
         this.width = width * dpr
         this.height = height * dpr
         this.material.uniforms.uResolution.value.set(this.width, this.height)
+        this.updateLayoutUniforms()
     }
 
     updateConfig(cfg: Config) {
@@ -297,6 +316,7 @@ class RingScene {
         const u = this.material.uniforms
         u.uInk.value.set(cfg.ink || DEFAULTS.ink)
         u.uLit.value.set(cfg.lit || DEFAULTS.lit)
+        this.updateLayoutUniforms()
     }
 
     private step() {
@@ -365,6 +385,7 @@ export interface GlyphRingProps {
     churn?: number
 
     scale?: number
+    lockToViewport?: boolean
     style?: React.CSSProperties
 }
 
@@ -380,6 +401,7 @@ function OriginkitBase_GlyphRing(props: GlyphRingProps) {
         band = DEFAULTS.band,
         churn = DEFAULTS.churn,
         scale = DEFAULTS.scale,
+        lockToViewport = false,
         style,
     } = props
 
@@ -397,6 +419,7 @@ function OriginkitBase_GlyphRing(props: GlyphRingProps) {
         band,
         churn,
         scale,
+        lockToViewport,
     })
     useEffect(() => {
         const container = containerRef.current
@@ -408,15 +431,18 @@ function OriginkitBase_GlyphRing(props: GlyphRingProps) {
             return
         }
         sceneRef.current = scene
-        scene.setSize(container.clientWidth, container.clientHeight)
+        const onResize = () => {
+            scene.setSize(container.clientWidth, container.clientHeight)
+        }
+        onResize()
         scene.start()
 
-        const ro = new ResizeObserver(() => {
-            scene.setSize(container.clientWidth, container.clientHeight)
-        })
+        const ro = new ResizeObserver(onResize)
         ro.observe(container)
+        window.addEventListener("resize", onResize)
         return () => {
             ro.disconnect()
+            window.removeEventListener("resize", onResize)
             scene.dispose()
             sceneRef.current = null
         }
@@ -434,9 +460,10 @@ function OriginkitBase_GlyphRing(props: GlyphRingProps) {
             band,
             churn,
             scale,
+            lockToViewport,
         }
         sceneRef.current?.updateConfig(cfgRef.current)
-    }, [ink, lit, rings, charSize, gap, spin, beam, band, churn, scale])
+    }, [ink, lit, rings, charSize, gap, spin, beam, band, churn, scale, lockToViewport])
 
     return (
         <div

@@ -1912,6 +1912,8 @@ const RING_FRAGMENT = `
     #define TAU 6.28318530718
 
     uniform vec2 uResolution;
+    uniform vec2 uCentre;
+    uniform float uUnit;
     uniform vec2 uPointer;
     uniform float uHold;
     uniform float uTime;
@@ -1947,11 +1949,11 @@ const RING_FRAGMENT = `
     }
 
     void main() {
-        vec2 centre = uResolution * 0.5;
+        vec2 centre = uCentre;
         vec2 c = vUv * uResolution - centre;
         float radius = length(c);
 
-        float unit = min(uResolution.x, uResolution.y) * 0.5;
+        float unit = uUnit;
 
         float pitch = unit * (uCharH + uGapH);
 
@@ -2041,6 +2043,12 @@ class RingScene {
                 uResolution: {
                     value: new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Vector2"](1, 1)
                 },
+                uCentre: {
+                    value: new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Vector2"](0.5, 0.5)
+                },
+                uUnit: {
+                    value: 0.5
+                },
                 uPointer: {
                     value: new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Vector2"](-1e4, -1e4)
                 },
@@ -2110,6 +2118,18 @@ class RingScene {
         };
         loop();
     }
+    updateLayoutUniforms() {
+        const u = this.material.uniforms;
+        if (this.cfg.lockToViewport) {
+            const dpr = this.renderer.getPixelRatio();
+            const refH = Math.min(this.height, window.innerHeight * dpr);
+            u.uCentre.value.set(this.width * 0.5, this.height - refH * 0.5);
+            u.uUnit.value = Math.min(this.width, refH) * 0.5;
+        } else {
+            u.uCentre.value.set(this.width * 0.5, this.height * 0.5);
+            u.uUnit.value = Math.min(this.width, this.height) * 0.5;
+        }
+    }
     setSize(width, height) {
         if (this.disposed || width <= 0 || height <= 0) return;
         this.renderer.setSize(width, height, false);
@@ -2117,6 +2137,7 @@ class RingScene {
         this.width = width * dpr;
         this.height = height * dpr;
         this.material.uniforms.uResolution.value.set(this.width, this.height);
+        this.updateLayoutUniforms();
     }
     updateConfig(cfg) {
         if (this.disposed) return;
@@ -2124,6 +2145,7 @@ class RingScene {
         const u = this.material.uniforms;
         u.uInk.value.set(cfg.ink || DEFAULTS.ink);
         u.uLit.value.set(cfg.lit || DEFAULTS.lit);
+        this.updateLayoutUniforms();
     }
     step() {
         if (this.disposed) return;
@@ -2165,7 +2187,7 @@ class RingScene {
 }
 function OriginkitBase_GlyphRing(props) {
     _s();
-    const { ink = DEFAULTS.ink, lit = DEFAULTS.lit, rings = DEFAULTS.rings, charSize = DEFAULTS.charSize, gap = DEFAULTS.gap, spin = DEFAULTS.spin, beam = DEFAULTS.beam, band = DEFAULTS.band, churn = DEFAULTS.churn, scale = DEFAULTS.scale, style } = props;
+    const { ink = DEFAULTS.ink, lit = DEFAULTS.lit, rings = DEFAULTS.rings, charSize = DEFAULTS.charSize, gap = DEFAULTS.gap, spin = DEFAULTS.spin, beam = DEFAULTS.beam, band = DEFAULTS.band, churn = DEFAULTS.churn, scale = DEFAULTS.scale, lockToViewport = false, style } = props;
     const containerRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const sceneRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const cfgRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])({
@@ -2178,7 +2200,8 @@ function OriginkitBase_GlyphRing(props) {
         beam,
         band,
         churn,
-        scale
+        scale,
+        lockToViewport
     });
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "OriginkitBase_GlyphRing.useEffect": ()=>{
@@ -2191,17 +2214,20 @@ function OriginkitBase_GlyphRing(props) {
                 return;
             }
             sceneRef.current = scene;
-            scene.setSize(container.clientWidth, container.clientHeight);
-            scene.start();
-            const ro = new ResizeObserver({
-                "OriginkitBase_GlyphRing.useEffect": ()=>{
+            const onResize = {
+                "OriginkitBase_GlyphRing.useEffect.onResize": ()=>{
                     scene.setSize(container.clientWidth, container.clientHeight);
                 }
-            }["OriginkitBase_GlyphRing.useEffect"]);
+            }["OriginkitBase_GlyphRing.useEffect.onResize"];
+            onResize();
+            scene.start();
+            const ro = new ResizeObserver(onResize);
             ro.observe(container);
+            window.addEventListener("resize", onResize);
             return ({
                 "OriginkitBase_GlyphRing.useEffect": ()=>{
                     ro.disconnect();
+                    window.removeEventListener("resize", onResize);
                     scene.dispose();
                     sceneRef.current = null;
                 }
@@ -2220,7 +2246,8 @@ function OriginkitBase_GlyphRing(props) {
                 beam,
                 band,
                 churn,
-                scale
+                scale,
+                lockToViewport
             };
             sceneRef.current?.updateConfig(cfgRef.current);
         }
@@ -2234,7 +2261,8 @@ function OriginkitBase_GlyphRing(props) {
         beam,
         band,
         churn,
-        scale
+        scale,
+        lockToViewport
     ]);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         ref: containerRef,
@@ -2251,7 +2279,7 @@ function OriginkitBase_GlyphRing(props) {
         }
     }, void 0, false, {
         fileName: "[project]/src/components/ui/glyph-ring.tsx",
-        lineNumber: 442,
+        lineNumber: 469,
         columnNumber: 9
     }, this);
 }
@@ -2276,7 +2304,7 @@ function GlyphRing(props) {
         ...props
     }, void 0, false, {
         fileName: "[project]/src/components/ui/glyph-ring.tsx",
-        lineNumber: 475,
+        lineNumber: 502,
         columnNumber: 10
     }, this);
 }

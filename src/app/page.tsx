@@ -50,7 +50,7 @@ export default async function Home() {
   const githubContributions = await getGithubContributions("shreyaskaraiya321");
   {/* ================= HERO SECTION ================= */}
   const heroSection = (
-      <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-black">
+      <section className="relative min-h-[120vh] w-full flex flex-col items-center justify-start overflow-hidden bg-[#121212]">
         {/* EXACT BACKGROUND WRAPPER */}
         {/* Interactive WebGL Background (Deep Dark Theme) */}
         <div className="absolute inset-0 z-0 w-full h-full bg-[#121212] pointer-events-none md:pointer-events-auto">
@@ -62,11 +62,14 @@ export default async function Home() {
             scale={150} 
             spin={2}
             churn={5}
+            lockToViewport
           /> 
+          {/* Gradual fade at the bottom of the extended Hero section into #000000 */}
+          <div className="absolute bottom-0 left-0 right-0 h-28 md:h-36 bg-gradient-to-b from-transparent via-black/75 to-black pointer-events-none z-10" />
         </div>
 
         {/* FOREGROUND CONTENT */}
-        <div className="pointer-events-none relative z-10 flex flex-col items-center text-center px-4 max-w-4xl mx-auto">
+        <div className="pointer-events-none relative z-20 flex h-screen w-full flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto">
           
           {/* Standard Headline */}
           <div className="w-full min-h-[180px] md:min-h-[220px] mb-4 flex items-center justify-center flex-col">
