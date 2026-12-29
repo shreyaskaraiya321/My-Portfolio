@@ -11,7 +11,7 @@ import type {
   ProjectDossier,
   ProjectScreen,
 } from "@/data/projects";
-import { WorkflowDiagram } from "@/components/ui/workflow-diagram";
+import { DualModeWorkflowDiagram, WorkflowDiagram } from "@/components/ui/workflow-diagram";
 
 export interface ProjectDossierModalProps {
   flagshipProject: FlagshipProject | null;
@@ -94,7 +94,11 @@ function ScreenshotViewer({
       </div>
 
       {screens.length > 1 && (
-        <div className="flex flex-wrap gap-2 mt-4" role="tablist" aria-label="Project screenshots">
+        <div
+          className="flex flex-nowrap overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap sm:overflow-visible gap-2 mt-4"
+          role="tablist"
+          aria-label="Project screenshots"
+        >
           {screens.map((screen, idx) => {
             const isActive = idx === activeScreenIdx;
             return (
@@ -104,7 +108,7 @@ function ScreenshotViewer({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveScreenIdx(idx)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-[#121212] font-mono text-xs font-bold transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-[#121212] font-mono text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   isActive
                     ? "bg-[#121212] text-white"
                     : "bg-[#EBEAE4] text-[#121212] hover:bg-white"
@@ -711,6 +715,9 @@ function FlagshipWorkflowCaseStudyContent({
 
       {/* Workflow Architecture Diagram */}
       {caseStudy.workflow && <WorkflowDiagram workflow={caseStudy.workflow} />}
+      {caseStudy.dualModeWorkflow && (
+        <DualModeWorkflowDiagram workflow={caseStudy.dualModeWorkflow} />
+      )}
 
       {/* Overview Card */}
       <section className="bg-white border-2 border-[#121212] rounded-[24px] shadow-[5px_5px_0_0_#121212] p-6 space-y-4">
@@ -735,7 +742,7 @@ function FlagshipWorkflowCaseStudyContent({
       <section className="bg-white border-2 border-[#121212] rounded-[24px] shadow-[5px_5px_0_0_#121212] overflow-hidden">
         <div className="px-6 py-4 bg-[#EBEAE4] border-b-2 border-[#121212] flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#121212]">
-            {caseStudy.architectureHeading ?? "SYSTEM & CODEBASE ARCHITECTURE"}
+            {caseStudy.architectureHeading || "SYSTEM & CODEBASE ARCHITECTURE"}
           </h3>
           <span className="font-mono text-[11px] font-bold text-[#121212]/55">
             {`${String(caseStudy.architecture.length).padStart(2, "0")} MODULES`}
