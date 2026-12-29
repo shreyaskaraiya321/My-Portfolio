@@ -710,7 +710,7 @@ function FlagshipWorkflowCaseStudyContent({
       />
 
       {/* Workflow Architecture Diagram */}
-      <WorkflowDiagram workflow={caseStudy.workflow} />
+      {caseStudy.workflow && <WorkflowDiagram workflow={caseStudy.workflow} />}
 
       {/* Overview Card */}
       <section className="bg-white border-2 border-[#121212] rounded-[24px] shadow-[5px_5px_0_0_#121212] p-6 space-y-4">
@@ -735,7 +735,7 @@ function FlagshipWorkflowCaseStudyContent({
       <section className="bg-white border-2 border-[#121212] rounded-[24px] shadow-[5px_5px_0_0_#121212] overflow-hidden">
         <div className="px-6 py-4 bg-[#EBEAE4] border-b-2 border-[#121212] flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#121212]">
-            System &amp; Codebase Architecture
+            {caseStudy.architectureHeading ?? "SYSTEM & CODEBASE ARCHITECTURE"}
           </h3>
           <span className="font-mono text-[11px] font-bold text-[#121212]/55">
             {`${String(caseStudy.architecture.length).padStart(2, "0")} MODULES`}

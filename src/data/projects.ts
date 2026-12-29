@@ -103,6 +103,36 @@ export interface ArchitectureItem {
   description: string;
 }
 
+export interface DualModeLaneNode {
+  label: string;
+  labelAccent?: boolean;
+  title: string;
+  subtitle: string;
+}
+
+export interface DualModeLane {
+  input: DualModeLaneNode;
+  processor: DualModeLaneNode;
+  output: DualModeLaneNode;
+}
+
+export interface DualModeInfraNode {
+  title: string;
+  subtitle: string;
+  inverted?: boolean;
+}
+
+export interface DualModeWorkflow {
+  headerLeft: string;
+  headerRight: string;
+  pipelineLabel: string;
+  deployLabel: string;
+  lanes: [DualModeLane, DualModeLane];
+  infraNodes: [DualModeInfraNode, DualModeInfraNode, DualModeInfraNode];
+  footerLeft: string;
+  footerRight: string;
+}
+
 export interface CaseStudyData {
   meta: {
     event: string;
@@ -112,7 +142,9 @@ export interface CaseStudyData {
   };
   overviewLead: string;
   overviewDetail: string;
-  workflow: WorkflowDiagram;
+  workflow?: WorkflowDiagram;
+  dualModeWorkflow?: DualModeWorkflow;
+  architectureHeading?: string;
   architecture: ArchitectureItem[];
   stack: string[];
 }
@@ -512,8 +544,155 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     },
   },
   {
-    id: "flashmedia",
+    id: "dev-assist-ai",
     index: "04",
+    category: "NIAT_BUILT_TO_SHIP · FULL_STACK_AI",
+    year: "2026",
+    accent: "#31b497",
+    title: "Dev Assist AI",
+    role: "Full-Stack AI · NIAT Hackathon (Built-To-Ship)",
+    tagline:
+      "Repo-aware full-stack AI platform combining automated system architecture blueprinting (nodes, schemas, APIs, Docker Compose) with grounded DevOps incident triage from live GitHub commits.",
+    techStack: ["React", "Node.js / Express", "Gemini", "Supabase"],
+    liveUrl: "",
+    githubUrl: "",
+    screens: [
+      {
+        id: "01",
+        label: "Engineering Hero",
+        src: "/images/Devassist01.jpg",
+        caption:
+          "Dark minimalist landing page introducing repo-aware system design and institutionalized DevOps intelligence.",
+      },
+      {
+        id: "02",
+        label: "Architect Workspace",
+        src: "/images/Devassist02.png",
+        caption:
+          "Interactive architecture planner accepting product specs, traffic presets, and optional GitHub repository URLs.",
+      },
+      {
+        id: "03",
+        label: "Institutional Brain",
+        src: "/images/Devassist03.png",
+        caption:
+          "Grounded DevOps and incident-triage interface inspecting the 10 most recent live GitHub commits without hallucinating.",
+      },
+      {
+        id: "04",
+        label: "JSON Blueprints & Specs",
+        src: "/images/Devassist0104.png",
+        caption:
+          "Structured system blueprint cards displaying service nodes, SQL/MongoDB schemas, API routes, cost estimates, and Docker Compose output.",
+      },
+    ],
+    caseStudy: {
+      meta: {
+        event: "NIAT Built-To-Ship",
+        year: "2026",
+        role: "Full-Stack AI",
+        model: "gemini-3.6-flash",
+      },
+      overviewLead:
+        "A full-stack, repo-aware web application built for NIAT Built-To-Ship that combines AI-assisted system design with grounded DevOps incident triage.",
+      overviewDetail:
+        "Built around two dedicated Express endpoints and live GitHub inspection, Dev Assist AI moves seamlessly from early-stage architecture planning to answering real incident questions without hallucinating beyond the repository's actual commit history.",
+      architectureHeading: "CORE MODES & INFRASTRUCTURE",
+      dualModeWorkflow: {
+        headerLeft: "01 / WORKFLOW — NIAT BUILT-TO-SHIP",
+        headerRight: "04 / 06",
+        pipelineLabel: "DUAL-MODE WORKFLOW · REPO-AWARE API",
+        deployLabel: "VERCEL · RENDER",
+        lanes: [
+          {
+            input: {
+              label: "INPUT A",
+              title: "Specs & Traffic",
+              subtitle: "+ optional repo URL",
+            },
+            processor: {
+              label: "POST /api/architect",
+              labelAccent: true,
+              title: "Architect Mode",
+              subtitle: "Reads langs & root files",
+            },
+            output: {
+              label: "JSON BLUEPRINT",
+              title: "Nodes · Schemas · APIs",
+              subtitle: "Cost est. · Docker Compose",
+            },
+          },
+          {
+            input: {
+              label: "INPUT B",
+              title: "GitHub Repo",
+              subtitle: "Last 10 live commits",
+            },
+            processor: {
+              label: "POST /api/ops-brain",
+              labelAccent: true,
+              title: "Institutional Brain",
+              subtitle: "Grounded commit Q&A",
+            },
+            output: {
+              label: "TRIAGE OUTPUT",
+              title: "DevOps & Incidents",
+              subtitle: "Strict commit-history only",
+            },
+          },
+        ],
+        infraNodes: [
+          { title: "GITHUB OAUTH", subtitle: "7-day JWT sessions" },
+          { title: "@google/genai", subtitle: "gemini-3.6-flash", inverted: true },
+          { title: "SUPABASE STORE", subtitle: "Profiles · Blueprints · Chats" },
+        ],
+        footerLeft: "WORKFLOW ARCHITECTURE · SYSTEM DESIGN & OPS",
+        footerRight: "GEMINI · SUPABASE",
+      },
+      architecture: [
+        {
+          index: "01",
+          label: "ARCHITECT MODE",
+          description:
+            "POST /api/architect accepts product specs, traffic presets, and optional GitHub repository URLs (reading languages and root files) to generate structured JSON blueprints with service nodes, SQL/MongoDB schemas, API routes, cost estimates, and Docker Compose output.",
+        },
+        {
+          index: "02",
+          label: "INSTITUTIONAL BRAIN",
+          description:
+            "POST /api/ops-brain inspects the 10 most recent live GitHub commits for grounded DevOps and incident-triage Q&A, constrained strictly to repository commit history.",
+        },
+        {
+          index: "03",
+          label: "AUTH & PERSISTENCE",
+          description:
+            "GitHub OAuth with 7-day JWT sessions paired with Supabase storage for user profiles, saved architecture blueprints, and incident-triage chat history.",
+        },
+        {
+          index: "04",
+          label: "MODEL & DEPLOYMENT",
+          description:
+            "Powered by @google/genai with gemini-3.6-flash on a Node.js / Express API and React frontend, deployed across Vercel and Render.",
+        },
+      ],
+      stack: [
+        "React",
+        "Node.js",
+        "Express",
+        "@google/genai",
+        "gemini-3.6-flash",
+        "GitHub OAuth",
+        "JWT",
+        "Supabase",
+        "Docker Compose",
+        "Vercel",
+        "Render",
+      ],
+    },
+  },
+  {
+    id: "flashmedia",
+    index: "05",
     category: "CLIENT WEBSITE · FREELANCE",
     year: "2026",
     accent: "#e9b50b",
@@ -550,7 +729,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
   {
     id: "usafe",
-    index: "05",
+    index: "06",
     category: "CLIENT WEBSITE · FREELANCE",
     year: "2026",
     accent: "#31b497",
