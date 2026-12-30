@@ -555,7 +555,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "Repo-aware full-stack AI platform combining automated system architecture blueprinting (nodes, schemas, APIs, Docker Compose) with grounded DevOps incident triage from live GitHub commits.",
     techStack: ["React", "Node.js / Express", "Gemini", "Supabase"],
     liveUrl: "",
-    githubUrl: "",
+    githubUrl: "https://github.com/shreyaskaraiya321/NIAT-hackathon-build-to-ship",
     screens: [
       {
         id: "01",

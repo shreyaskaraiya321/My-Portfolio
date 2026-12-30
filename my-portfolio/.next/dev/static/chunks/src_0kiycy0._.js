@@ -2892,46 +2892,6 @@ const Github = (props)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$pro
 _c = Github;
 const selectedProjects = [
     {
-        id: "dev-assist",
-        title: "Dev Assist AI",
-        description: "An AI-powered developer assistant built during the NIAT hackathon to streamline building and shipping code.",
-        url: "https://github.com/shreyaskaraiya321/NIAT-hackathon-build-to-ship",
-        tags: [
-            "AI",
-            "Hackathon",
-            "Developer Tools"
-        ],
-        color: {
-            bg: "bg-cyan-400/10",
-            text: "text-cyan-600",
-            hover: "group-hover:text-cyan-600"
-        },
-        badge: {
-            text: "Repository",
-            classes: "bg-blue-500/10 text-blue-600 border-blue-500/20"
-        }
-    },
-    {
-        id: "flash-card",
-        title: "Flash Card AI",
-        description: "A Next.js and TypeScript application integrating the Gemini API to stream auto-generated flashcards from uploaded PDFs in real-time.",
-        url: "https://github.com/shreyaskaraiya321/Flash-Card-AI",
-        tags: [
-            "Next.js",
-            "TypeScript",
-            "Gemini API"
-        ],
-        color: {
-            bg: "bg-violet-500/10",
-            text: "text-violet-600",
-            hover: "group-hover:text-violet-600"
-        },
-        badge: {
-            text: "Live Demo",
-            classes: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
-        }
-    },
-    {
         id: "study-assistant",
         title: "AI Study Assistant",
         description: "A comprehensive AI-driven study companion designed to summarize notes, generate quizzes, and assist with complex topics.",
@@ -2989,12 +2949,12 @@ function GithubProjects() {
                                     className: "w-5 h-5"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ui/github-projects.tsx",
-                                    lineNumber: 55,
+                                    lineNumber: 37,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/github-projects.tsx",
-                                lineNumber: 54,
+                                lineNumber: 36,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3009,12 +2969,12 @@ function GithubProjects() {
                                             className: "w-5 h-5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ui/github-projects.tsx",
-                                            lineNumber: 59,
+                                            lineNumber: 41,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/github-projects.tsx",
-                                        lineNumber: 58,
+                                        lineNumber: 40,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -3026,24 +2986,24 @@ function GithubProjects() {
                                             className: "w-5 h-5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ui/github-projects.tsx",
-                                            lineNumber: 62,
+                                            lineNumber: 44,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/github-projects.tsx",
-                                        lineNumber: 61,
+                                        lineNumber: 43,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ui/github-projects.tsx",
-                                lineNumber: 57,
+                                lineNumber: 39,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/github-projects.tsx",
-                        lineNumber: 53,
+                        lineNumber: 35,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3054,7 +3014,7 @@ function GithubProjects() {
                                 children: repo.title
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/github-projects.tsx",
-                                lineNumber: 68,
+                                lineNumber: 50,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3062,13 +3022,13 @@ function GithubProjects() {
                                 children: repo.badge.text
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/github-projects.tsx",
-                                lineNumber: 71,
+                                lineNumber: 53,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/github-projects.tsx",
-                        lineNumber: 67,
+                        lineNumber: 49,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3076,7 +3036,7 @@ function GithubProjects() {
                         children: repo.description
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/github-projects.tsx",
-                        lineNumber: 76,
+                        lineNumber: 58,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3086,23 +3046,23 @@ function GithubProjects() {
                                 children: tag
                             }, tag, false, {
                                 fileName: "[project]/src/components/ui/github-projects.tsx",
-                                lineNumber: 82,
+                                lineNumber: 64,
                                 columnNumber: 15
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/github-projects.tsx",
-                        lineNumber: 80,
+                        lineNumber: 62,
                         columnNumber: 11
                     }, this)
                 ]
             }, repo.id, true, {
                 fileName: "[project]/src/components/ui/github-projects.tsx",
-                lineNumber: 52,
+                lineNumber: 34,
                 columnNumber: 9
             }, this))
     }, void 0, false, {
         fileName: "[project]/src/components/ui/github-projects.tsx",
-        lineNumber: 50,
+        lineNumber: 32,
         columnNumber: 5
     }, this);
 }
@@ -8880,7 +8840,7 @@ const FLAGSHIP_PROJECTS = [
             "Supabase"
         ],
         liveUrl: "",
-        githubUrl: "",
+        githubUrl: "https://github.com/shreyaskaraiya321/NIAT-hackathon-build-to-ship",
         screens: [
             {
                 id: "01",

@@ -8,24 +8,6 @@ const Github = (props: React.SVGProps<SVGSVGElement>) => (
 
 const selectedProjects = [
   {
-    id: "dev-assist",
-    title: "Dev Assist AI",
-    description: "An AI-powered developer assistant built during the NIAT hackathon to streamline building and shipping code.",
-    url: "https://github.com/shreyaskaraiya321/NIAT-hackathon-build-to-ship",
-    tags: ["AI", "Hackathon", "Developer Tools"],
-    color: { bg: "bg-cyan-400/10", text: "text-cyan-600", hover: "group-hover:text-cyan-600" },
-    badge: { text: "Repository", classes: "bg-blue-500/10 text-blue-600 border-blue-500/20" }
-  },
-  {
-    id: "flash-card",
-    title: "Flash Card AI",
-    description: "A Next.js and TypeScript application integrating the Gemini API to stream auto-generated flashcards from uploaded PDFs in real-time.",
-    url: "https://github.com/shreyaskaraiya321/Flash-Card-AI",
-    tags: ["Next.js", "TypeScript", "Gemini API"],
-    color: { bg: "bg-violet-500/10", text: "text-violet-600", hover: "group-hover:text-violet-600" },
-    badge: { text: "Live Demo", classes: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" }
-  },
-  {
     id: "study-assistant",
     title: "AI Study Assistant",
     description: "A comprehensive AI-driven study companion designed to summarize notes, generate quizzes, and assist with complex topics.",
