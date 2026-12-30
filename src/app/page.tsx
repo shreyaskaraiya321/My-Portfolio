@@ -1,11 +1,12 @@
 import { FloatingNav } from "@/components/ui/floating-nav";
 import { PixelScrollTransition } from "@/components/ui/pixel-scroll-transition";
 import { FeaturedWork } from "@/components/ui/featured-work";
-import { GithubGraph } from "@/components/ui/github-graph";
+import { OpenSource } from "@/components/ui/open-source";
 import { GithubProjects } from "@/components/ui/github-projects";
 import { ProfileAsciiArt } from "@/components/ui/profile-ascii";
 import { TetrisLoader } from "@/components/ui/loader-tetris";
-import { Mail, Code2, Download, BadgeCheck, Star, Layout, BrainCircuit, Database, Wrench, Briefcase } from "lucide-react";
+import { Mail, Code2, BadgeCheck, Star, Layout, BrainCircuit, Database, Wrench, Briefcase } from "lucide-react";
+import { DownloadCvButton } from "@/components/ui/download-cv-button";
 import GlyphRing from "@/components/ui/glyph-ring";
 import EntryWrapper from "@/components/ui/entry-wrapper";
 
@@ -27,53 +28,38 @@ const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 const Linkedin = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
 );
 
 
 
-async function getGithubContributions(account: string) {
-  try {
-    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${account}?y=last`, {
-      next: { revalidate: 3600 }
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data.contributions;
-  } catch (error) {
-    console.error("Failed to fetch Github contributions:", error);
-    return null;
-  }
-}
-
 export default async function Home() {
-  const githubContributions = await getGithubContributions("shreyaskaraiya321");
-  {/* ================= HERO SECTION ================= */}
+  {/* ================= HERO SECTION ================= */ }
   const heroSection = (
-      <section className="relative min-h-[120vh] w-full flex flex-col items-center justify-start overflow-hidden bg-[#121212]">
-        {/* EXACT BACKGROUND WRAPPER */}
-        {/* Interactive WebGL Background (Deep Dark Theme) */}
-        <div className="absolute inset-0 z-0 w-full h-full bg-[#121212] pointer-events-none md:pointer-events-auto">
-          <GlyphRing 
-            ink="#262626" 
-            lit="#31b497" 
-            beam={10} 
-            band={12} 
-            scale={150} 
-            spin={2}
-            churn={5}
-            lockToViewport
-          /> 
-          {/* Gradual fade at the bottom of the extended Hero section into #000000 */}
-          <div className="absolute bottom-0 left-0 right-0 h-28 md:h-36 bg-gradient-to-b from-transparent via-black/75 to-black pointer-events-none z-10" />
-        </div>
+    <section className="relative min-h-[120vh] w-full flex flex-col items-center justify-start overflow-hidden bg-[#121212]">
+      {/* EXACT BACKGROUND WRAPPER */}
+      {/* Interactive WebGL Background (Deep Dark Theme) */}
+      <div className="absolute inset-0 z-0 w-full h-full bg-[#121212] pointer-events-none md:pointer-events-auto">
+        <GlyphRing
+          ink="#262626"
+          lit="#31b497"
+          beam={10}
+          band={12}
+          scale={150}
+          spin={2}
+          churn={5}
+          lockToViewport
+        />
+        {/* Gradual fade at the bottom of the extended Hero section into #000000 */}
+        <div className="absolute bottom-0 left-0 right-0 h-28 md:h-36 bg-gradient-to-b from-transparent via-black/75 to-black pointer-events-none z-10" />
+      </div>
 
-        {/* FOREGROUND CONTENT */}
-        <div className="pointer-events-none relative z-20 flex h-screen w-full flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto">
-          
-          {/* Standard Headline */}
-          <div className="w-full min-h-[180px] md:min-h-[220px] mb-4 flex items-center justify-center flex-col">
-            <style>{`
+      {/* FOREGROUND CONTENT */}
+      <div className="pointer-events-none relative z-20 flex h-screen w-full flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto">
+
+        {/* Standard Headline */}
+        <div className="w-full min-h-[180px] md:min-h-[220px] mb-4 flex items-center justify-center flex-col">
+          <style>{`
               @keyframes textGradient {
                 0% { background-position: 0% 50%; }
                 100% { background-position: 200% 50%; }
@@ -83,26 +69,26 @@ export default async function Home() {
                 animation: textGradient 12s linear infinite;
               }
             `}</style>
-            <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-tight">
-              Building Ideas Into<br/>
-              <span 
-                className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-transparent bg-clip-text animate-text-gradient" 
-                style={{ backgroundImage: "linear-gradient(to right, #31b497, #0ea5e9, #8b5cf6, #0ea5e9, #31b497)" }}
-              >
-                Intelligent Experiences
-              </span>
-            </h1>
-          </div>
-
-          {/* Subheadline */}
-          <p className="text-white/70 mb-8 max-w-2xl text-sm md:text-base px-4 md:px-0 leading-relaxed">
-            Software engineer and creative builder crafting AI-powered applications, modern websites, and digital experiences — blending code, creativity, and AI to turn ideas into reality.
-          </p>
-
-
-
+          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-tight">
+            Building Ideas Into<br />
+            <span
+              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-transparent bg-clip-text animate-text-gradient"
+              style={{ backgroundImage: "linear-gradient(to right, #31b497, #0ea5e9, #8b5cf6, #0ea5e9, #31b497)" }}
+            >
+              Intelligent Experiences
+            </span>
+          </h1>
         </div>
-      </section>
+
+        {/* Subheadline */}
+        <p className="text-white/70 mb-8 max-w-2xl text-sm md:text-base px-4 md:px-0 leading-relaxed">
+          Software engineer and creative builder crafting AI-powered applications, modern websites, and digital experiences — blending code, creativity, and AI to turn ideas into reality.
+        </p>
+
+
+
+      </div>
+    </section>
   );
 
   const contentSection = (
@@ -119,7 +105,7 @@ export default async function Home() {
               Shreyas Karaiya
             </h3>
           </div>
-          
+
           <div className="text-left md:text-right mt-4 md:mt-0 flex flex-col items-start md:items-end">
             <p className="text-[#101010] font-medium text-lg md:text-xl">
               Full-Stack Software Engineer
@@ -128,10 +114,7 @@ export default async function Home() {
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
               Nxtwave Institute of Advanced Technologies, Hyderabad
             </p>
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#101010] text-white rounded-full text-sm font-medium hover:bg-violet-600 transition-colors">
-              <Download className="w-4 h-4" />
-              Download CV
-            </a>
+            <DownloadCvButton />
           </div>
         </div>
 
@@ -147,11 +130,11 @@ export default async function Home() {
       <div className="w-full max-w-6xl mx-auto px-4 pb-16">
         {/* Experience & Modern Toolkit Grid */}
         <div className="flex flex-col xl:flex-row gap-6 md:gap-8 w-full items-stretch">
-          
+
           {/* Left Column: Experience Timeline */}
           <div className="w-full xl:w-1/2 flex-1 bg-white rounded-2xl p-5 md:p-8 lg:p-10 border border-black/5 shadow-sm">
             <h3 className="text-lg font-bold text-[#101010] mb-8 flex items-center gap-2">
-              <Briefcase className="w-5 h-5 text-[#31b497]"/> Experience & Journey
+              <Briefcase className="w-5 h-5 text-[#31b497]" /> Experience & Journey
             </h3>
 
             <div className="relative ml-2">
@@ -159,14 +142,14 @@ export default async function Home() {
               <div className="absolute top-4 bottom-4 left-[11px] w-[2px] bg-black/10 rounded-full"></div>
 
               <div className="space-y-10">
-                
+
                 {/* Origin Item */}
                 <div className="relative pl-12 group cursor-default">
                   {/* Animated Target Node */}
                   <div className="absolute left-0 top-1 w-6 h-6 rounded-full bg-amber-50 border-2 border-amber-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-amber-500 transition-all duration-300 shadow-sm">
-                     <div className="w-2 h-2 rounded-full bg-amber-500 group-hover:bg-white transition-colors duration-300"></div>
+                    <div className="w-2 h-2 rounded-full bg-amber-500 group-hover:bg-white transition-colors duration-300"></div>
                   </div>
-                  
+
                   {/* Content */}
                   <div className="flex flex-col mb-2">
                     <h4 className="font-bold text-[#101010] text-base group-hover:text-amber-600 transition-colors duration-300">First Web Deployment</h4>
@@ -179,9 +162,9 @@ export default async function Home() {
                 <div className="relative pl-12 group cursor-default">
                   {/* Animated Target Node */}
                   <div className="absolute left-0 top-1 w-6 h-6 rounded-full bg-emerald-50 border-2 border-emerald-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-emerald-500 transition-all duration-300 shadow-sm">
-                     <div className="w-2 h-2 rounded-full bg-emerald-500 group-hover:bg-white transition-colors duration-300"></div>
+                    <div className="w-2 h-2 rounded-full bg-emerald-500 group-hover:bg-white transition-colors duration-300"></div>
                   </div>
-                  
+
                   {/* Content */}
                   <div className="flex flex-col mb-2">
                     <h4 className="font-bold text-[#101010] text-base group-hover:text-emerald-600 transition-colors duration-300">Freelance Web Developer</h4>
@@ -194,9 +177,9 @@ export default async function Home() {
                 <div className="relative pl-12 group cursor-default">
                   {/* Animated Target Node */}
                   <div className="absolute left-0 top-1 w-6 h-6 rounded-full bg-blue-50 border-2 border-blue-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-blue-500 transition-all duration-300 shadow-sm">
-                     <div className="w-2 h-2 rounded-full bg-blue-500 group-hover:bg-white transition-colors duration-300"></div>
+                    <div className="w-2 h-2 rounded-full bg-blue-500 group-hover:bg-white transition-colors duration-300"></div>
                   </div>
-                  
+
                   {/* Content */}
                   <div className="flex flex-col mb-2">
                     <h4 className="font-bold text-[#101010] text-base group-hover:text-blue-600 transition-colors duration-300">B.Tech Computer Science</h4>
@@ -209,9 +192,9 @@ export default async function Home() {
                 <div className="relative pl-12 group cursor-default">
                   {/* Animated Target Node */}
                   <div className="absolute left-0 top-1 w-6 h-6 rounded-full bg-violet-50 border-2 border-violet-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-violet-500 transition-all duration-300 shadow-sm">
-                     <div className="w-2 h-2 rounded-full bg-violet-500 group-hover:bg-white transition-colors duration-300"></div>
+                    <div className="w-2 h-2 rounded-full bg-violet-500 group-hover:bg-white transition-colors duration-300"></div>
                   </div>
-                  
+
                   {/* Content */}
                   <div className="flex flex-col mb-2">
                     <h4 className="font-bold text-[#101010] text-base group-hover:text-violet-600 transition-colors duration-300">Startup & Product Builder</h4>
@@ -219,7 +202,7 @@ export default async function Home() {
                   </div>
                   <p className="text-sm text-[#101010]/70 leading-relaxed">Designed, architected, and deployed scalable digital platforms including CampusHub and the SquadLink gaming identity portal.</p>
                 </div>
-                
+
               </div>
             </div>
           </div>
@@ -227,14 +210,14 @@ export default async function Home() {
           {/* Right Column: Modern Tech Stack Grid */}
           <div className="w-full xl:w-1/2 flex-1 bg-white rounded-2xl p-5 md:p-8 lg:p-10 border border-black/5 shadow-sm">
             <h3 className="text-lg font-bold text-[#101010] mb-6 flex items-center gap-2">
-              <Code2 className="w-5 h-5 text-cyan-500"/> Core Architecture
+              <Code2 className="w-5 h-5 text-cyan-500" /> Core Architecture
             </h3>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               {/* Frontend */}
               <div>
                 <h4 className="text-xs font-bold text-black/40 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <Layout className="w-3 h-3"/> Frontend & UI
+                  <Layout className="w-3 h-3" /> Frontend & UI
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'HTML', 'CSS', 'Bootstrap'].map((tech) => (
@@ -246,7 +229,7 @@ export default async function Home() {
               {/* AI & ML */}
               <div>
                 <h4 className="text-xs font-bold text-black/40 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <BrainCircuit className="w-3 h-3"/> Applied AI
+                  <BrainCircuit className="w-3 h-3" /> Applied AI
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {['Gemini API', 'Google Cloud AI', 'LLM Integration', 'AI Agents'].map((tech) => (
@@ -258,7 +241,7 @@ export default async function Home() {
               {/* Backend */}
               <div>
                 <h4 className="text-xs font-bold text-black/40 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <Database className="w-3 h-3"/> Backend & DB
+                  <Database className="w-3 h-3" /> Backend & DB
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {['Python', 'Node.js', 'C++', 'MongoDB Atlas', 'Supabase'].map((tech) => (
@@ -270,7 +253,7 @@ export default async function Home() {
               {/* DevOps */}
               <div>
                 <h4 className="text-xs font-bold text-black/40 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <Wrench className="w-3 h-3"/> DevOps & Tools
+                  <Wrench className="w-3 h-3" /> DevOps & Tools
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {['Git', 'Vercel', 'Render', 'Railway', 'SEO', 'WordPress'].map((tech) => (
@@ -291,7 +274,7 @@ export default async function Home() {
               </div>
               <h3 className="text-lg font-bold text-[#101010]">Google Cloud Credentials</h3>
             </div>
-            
+
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1.5 text-sm font-bold text-amber-600 bg-amber-500/10 px-4 py-1.5 rounded-full border border-amber-500/20">
                 <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
@@ -312,10 +295,10 @@ export default async function Home() {
               "Gen AI: Unlock Foundational Concepts",
               "Gen AI: Beyond the Chatbot"
             ].map((badge) => (
-              <a 
-                key={badge} 
-                href="https://skills.google/profile/badges" 
-                target="_blank" 
+              <a
+                key={badge}
+                href="https://skills.google/profile/badges"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-start gap-3 p-3.5 rounded-xl border border-black/5 hover:border-blue-500/40 hover:bg-blue-50/50 hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm hover:shadow-md"
               >
@@ -341,37 +324,17 @@ export default async function Home() {
             Technical Experiments & Mini-Apps
           </p>
         </div>
-        
+
         <GithubProjects />
       </div>
 
       {/* 4. OPEN SOURCE */}
-      <div id="opensource" className="w-full max-w-6xl mx-auto px-4 py-16">
-        {/* Open Source Header with Link */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[#101010]">
-            Open <span className="text-[#31b497]">Source</span>
-          </h2>
-          <a 
-            href="https://github.com/shreyaskaraiya321" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="group flex items-center gap-2 text-sm font-medium text-[#101010]/60 hover:text-[#101010] transition-colors mb-1"
-          >
-            <GithubIcon className="w-4 h-4" />
-            View GitHub Profile 
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
-          </a>
-        </div>
-        <div className="w-full bg-white rounded-2xl p-6 border border-black/5 shadow-sm overflow-x-auto">
-          <GithubGraph account="shreyaskaraiya321" variant="violet" ambientEffect="twinkle" autoFit={true} data={githubContributions || undefined} />
-        </div>
-      </div>
+      <OpenSource />
 
       {/* ================= CONTACT SECTION ================= */}
       <div id="contact" className="w-full max-w-6xl mx-auto px-4 py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          
+
           {/* Left Side: Terminal & Links */}
           <div className="w-full">
             <h2 className="text-4xl md:text-5xl font-display font-bold text-[#101010] tracking-tight mb-8">
@@ -413,39 +376,39 @@ export default async function Home() {
 
           {/* Right Side: ASCII Art Portrait */}
           <div className="hidden md:flex justify-center items-center pointer-events-none w-full">
-             <ProfileAsciiArt />
+            <ProfileAsciiArt />
           </div>
 
         </div>
       </div>
 
       <div className="flex w-full items-center justify-center p-6 md:p-10 mt-16 pb-24">
-          <div className="bg-white text-black flex flex-col md:flex-row items-center gap-8 rounded-xl border border-black/10 px-8 py-8 shadow-sm max-w-4xl">
-              
-              {/* Enlarged Tetris Board */}
-              <div className="shrink-0">
-                  <TetrisLoader
-                      columns={20}
-                      rows={8}
-                      cellSize={16}
-                      gap={2}
-                      speed={38}
-                      label="Still Learning"
-                  />
-              </div>
-      
-              {/* Updated Copy */}
-              <div className="space-y-3 text-center md:text-left">
-                  <p className="text-xl md:text-2xl font-bold tracking-tight">Still Learning</p>
-                  <p className="text-black/70 text-sm md:text-base leading-relaxed">
-                      I am a keen learner, always eager to grasp new technologies, tackle complex challenges, and seize great opportunities to grow as a software engineer. 
-                      <span className="block mt-2 italic text-black/50 text-xs">
-                          (Feel free to watch the bot play while you&apos;re here.)
-                      </span>
-                  </p>
-              </div>
-      
+        <div className="bg-white text-black flex flex-col md:flex-row items-center gap-8 rounded-xl border border-black/10 px-8 py-8 shadow-sm max-w-4xl">
+
+          {/* Enlarged Tetris Board */}
+          <div className="shrink-0">
+            <TetrisLoader
+              columns={20}
+              rows={8}
+              cellSize={16}
+              gap={2}
+              speed={38}
+              label="Still Learning"
+            />
           </div>
+
+          {/* Updated Copy */}
+          <div className="space-y-3 text-center md:text-left">
+            <p className="text-xl md:text-2xl font-bold tracking-tight">Still Learning</p>
+            <p className="text-black/70 text-sm md:text-base leading-relaxed">
+              I am a keen learner, always eager to grasp new technologies, tackle complex challenges, and seize great opportunities to grow as a software engineer.
+              <span className="block mt-2 italic text-black/50 text-xs">
+                (Feel free to watch the bot play while you&apos;re here.)
+              </span>
+            </p>
+          </div>
+
+        </div>
       </div>
 
       {/* ================= FOOTER ================= */}
@@ -463,18 +426,18 @@ export default async function Home() {
   return (
     <EntryWrapper>
       <div className="flex flex-col min-h-screen bg-[#000000] selection:bg-[#f2b70d]/30 selection:text-black">
-        <PixelScrollTransition 
-           from={heroSection}
-           to={contentSection}
-           pixelSize={28}
-           fromColor="#000000"
-           toColor="#e4e4e4"
-           accentColors={["#e0562d", "#31b497", "#f2b70d"]}
-           accentChance={0.18}
-           accentHold={0.12}
-           jitter={0.55}
-           direction="up"
-           scrollLength={3.5}
+        <PixelScrollTransition
+          from={heroSection}
+          to={contentSection}
+          pixelSize={28}
+          fromColor="#000000"
+          toColor="#e4e4e4"
+          accentColors={["#e0562d", "#31b497", "#f2b70d"]}
+          accentChance={0.18}
+          accentHold={0.12}
+          jitter={0.55}
+          direction="up"
+          scrollLength={3.5}
         />
         <FloatingNav />
       </div>
